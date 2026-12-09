@@ -1,0 +1,3 @@
+# Nemetonia-web
+
+Public site of Nemetonia (GitHub Pages): home page, privacy policy, the species catalog the app downloads weekly (`catalog/`), the latest app version (`app/version.json`), and APK downloads (Releases).
