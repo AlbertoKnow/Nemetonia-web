@@ -1,29 +1,140 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nemetonia · Cuida tus acuarios, terrarios y vivarios</title>
-<meta name="description" content="App gratuita para registrar parámetros, recibir alertas según tus especies y no olvidar el mantenimiento de acuarios, terrarios, vivarios y paludarios.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;500&display=swap"><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
-<body>
-<header><div class="wrap"><a class="lang" href="en.html">English</a>
-<div class="label">Nemetonia</div>
-<h1>Tu santuario, en orden</h1>
-<p class="lead">Una app gratuita para acuarios, terrarios, vivarios y paludarios. Anota tus mediciones, recibe alertas según las especies que tienes y no olvides el mantenimiento.</p>
-<a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Descargar para Android</a>
-<a class="btn alt" href="privacidad.html">Privacidad</a>
-</div></header>
-<main><div class="wrap">
-<h2>Qué hace</h2>
-<ul>
-<li>Registra tus santuarios con foto y medidas.</li>
-<li>Más de 140 especies con rangos de agua y ambiente, cada valor con su fuente.</li>
-<li>Alertas cuando una medición no le va bien a tus peces, ranas o reptiles.</li>
-<li>Recordatorios de mantenimiento y una pantalla Hoy con lo pendiente.</li>
-<li>Inventario de insumos con aviso de stock bajo.</li>
-<li>Funciona sin conexión. Respaldo opcional en tu propio Google Drive.</li>
-</ul>
-<h2>Cómo instalarla</h2>
-<p>Descarga el archivo <code>.apk</code> de la última versión desde el botón de arriba y ábrelo en tu celular Android. La primera vez, Android te pedirá permitir instalar apps desde tu navegador. Cuando haya una versión nueva, la app te avisa en la pantalla Hoy.</p>
-</div></main>
-<footer><div class="wrap">Nemetonia es gratuita y no tiene anuncios. · <a href="privacidad.html">Política de privacidad</a></div></footer>
-</body></html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nemetonia · Cuida tus acuarios, terrarios, vivarios y paludarios</title>
+<meta name="description" content="App gratuita para Android: anota tus mediciones, recibe alertas según las especies que tienes y no olvides el mantenimiento de acuarios, terrarios, vivarios y paludarios.">
+<meta name="theme-color" content="#F3F4F0">
+<link rel="canonical" href="https://nemetonia.albertoknow.com/">
+<link rel="alternate" hreflang="es" href="https://nemetonia.albertoknow.com/">
+<link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nemetonia · Tu santuario, en orden">
+<meta property="og:description" content="App gratuita para acuarios, terrarios, vivarios y paludarios. Mediciones, alertas por especie y recordatorios de mantenimiento.">
+<meta property="og:url" content="https://nemetonia.albertoknow.com/">
+<meta property="og:image" content="https://nemetonia.albertoknow.com/icon-512.png">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Inter:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="home">
+
+<div class="hero-band">
+<nav class="topbar" aria-label="Principal">
+  <a class="brand" href="./"><img src="favicon.svg" alt=""><span>Nemetonia</span></a>
+  <a class="lang" href="en.html" hreflang="en" lang="en">English</a>
+</nav>
+<header class="hero">
+  <div class="hero-copy">
+    <h1>Tu santuario, en orden</h1>
+    <p class="lead">Anota tus mediciones, recibe una alerta cuando el agua o el clima no le va bien a tus especies, y no vuelvas a olvidar un cambio de agua.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Descargar para Android</a>
+      <a class="btn alt" href="#instalar">Cómo instalarla</a>
+    </div>
+    <p class="cta-note">Gratis y sin anuncios. Versión <span data-app-version>1.0.1</span>.</p>
+    <ul class="habitat-words" aria-label="Para">
+      <li>Acuarios</li><li>Terrarios</li><li>Vivarios</li><li>Paludarios</li>
+    </ul>
+  </div>
+  <div class="phone-stage">
+    <div class="phone" role="img" aria-label="Pantalla Hoy de la app: una alerta de GH alto para el camarón cherry y las tareas de mantenimiento del día.">
+      <div class="screen" aria-hidden="true">
+        <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="screen-body">
+          <div class="screen-title">Hoy</div>
+          <div class="s-label">Alertas</div>
+          <div class="alert-card"><b>GH 19 está fuera del rango de: Camarón cherry</b><span>Acuario de la sala</span></div>
+          <div class="s-label">Para hoy</div>
+          <div class="task"><div><div class="task-name">Cambio de agua</div><div class="task-where">Acuario de la sala</div></div><div class="task-due">vence hoy</div></div>
+          <div class="task"><div><div class="task-name">Nebulización</div><div class="task-where">Vivario de ranas</div></div><div class="task-due late">atrasada 1 día</div></div>
+          <div class="s-label">Próximos 7 días</div>
+          <div class="task"><div><div class="task-name">Fertilización</div><div class="task-where">Paludario</div></div><div class="task-due">vence mañana</div></div>
+        </div>
+        <div class="tabbar"><span class="on"><i></i>Hoy</span><span><i></i>Santuarios</span><span><i></i>Insumos</span><span><i></i>Especies</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+</div>
+
+<main>
+<section class="section" aria-labelledby="h-habitats">
+  <h2 id="h-habitats">Agua, tierra o las dos</h2>
+  <p class="section-intro">Cada santuario mide lo que su hábitat necesita. Un acuario lleva química del agua; un terrario, temperatura del aire y humedad; un paludario, ambas cosas.</p>
+  <ul class="habitats">
+    <li><h3>Acuario</h3><p>Peces, camarones, caracoles y plantas acuáticas.</p><p class="measures">pH, GH, KH, amoniaco, nitritos, nitratos, temperatura del agua</p></li>
+    <li class="land"><h3>Terrario</h3><p>Reptiles y plantas de ambiente seco.</p><p class="measures">Temperatura del aire, humedad</p></li>
+    <li class="land"><h3>Vivario</h3><p>Ranas, geckos y plantas tropicales de alta humedad.</p><p class="measures">Temperatura del aire, humedad</p></li>
+    <li class="mixed"><h3>Paludario</h3><p>Una parte con agua y otra con tierra en el mismo espacio.</p><p class="measures">Agua y aire a la vez</p></li>
+  </ul>
+  <p class="legend"><span>Agua</span><span class="land">Tierra</span></p>
+</section>
+
+<div class="sources-band">
+<section class="section sources" aria-labelledby="h-sources">
+  <div>
+    <h2 id="h-sources">Cada número tiene su fuente</h2>
+    <p class="section-intro">Los rangos de cada especie salen de fichas de cuidado y guías publicadas, y la app te muestra de dónde viene cada valor. Cuando las fuentes no coinciden, lo ves.</p>
+    <div class="facts">
+      <div><b data-species-count>146</b>especies</div>
+      <div><b>244</b>fuentes citadas</div>
+      <div><b>13</b>parámetros</div>
+    </div>
+  </div>
+  <figure class="range-figure">
+    <div class="range-head">
+      <h3>Camarón cherry<em>Neocaridina davidi</em></h3>
+      <div class="param">GH, dureza general (°dGH)</div>
+    </div>
+    <ul class="ranges">
+      <li><span class="src">Garnelio</span><span class="val">3–30</span><span class="track"><span class="bar" style="--a:3;--b:30"></span></span></li>
+      <li><span class="src">OATA, ficha de cuidado</span><span class="val">4–18</span><span class="track"><span class="bar" style="--a:4;--b:18"></span></span></li>
+      <li><span class="src">Shrimp Science</span><span class="val">4–10</span><span class="track"><span class="bar" style="--a:4;--b:10"></span></span></li>
+      <li class="result"><span class="src">Rango en Nemetonia, ideal 4–10</span><span class="val">4–18</span><span class="track"><span class="bar" style="--a:4;--b:18"></span><span class="bar ideal" style="--a:4;--b:10"></span></span></li>
+    </ul>
+    <div class="axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span></div>
+    <figcaption>Con GH 19 la app te avisa: está por encima del rango del camarón cherry. Entre 10 y 18 está dentro del rango, aunque fuera del ideal.</figcaption>
+  </figure>
+</section>
+</div>
+
+<section class="section" aria-labelledby="h-features">
+  <h2 id="h-features">Lo que hace por ti</h2>
+  <div class="features">
+    <div><h3>Alertas por especie</h3><p>Cuando anotas una medición, la app la compara con los rangos de cada habitante y te dice a quién afecta.</p></div>
+    <div><h3>Recordatorios de mantenimiento</h3><p>Cambios de agua, filtro, poda, nebulización o alimentación. La pantalla Hoy junta lo que toca.</p></div>
+    <div><h3>Historial de mediciones</h3><p>Todas tus lecturas por santuario, para ver cómo cambia el agua o el clima con el tiempo.</p></div>
+    <div><h3>Inventario de insumos</h3><p>Alimento, acondicionador, fertilizante y más, con aviso cuando queda poco.</p></div>
+    <div><h3>Funciona sin conexión</h3><p>Todo se guarda en tu celular. No necesitas cuenta ni internet para usarla.</p></div>
+    <div><h3>Respaldo en tu Google Drive</h3><p>Si quieres, guarda una copia en tu propio Drive y recupérala en otro celular.</p></div>
+  </div>
+</section>
+
+<div class="install-band">
+<section class="section install" id="instalar" aria-labelledby="h-install">
+  <div>
+    <h2 id="h-install">Instálala en tu Android</h2>
+    <p class="section-intro">Por ahora Nemetonia se descarga desde aquí, no desde Google Play.</p>
+    <div class="cta"><a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Descargar para Android</a></div>
+  </div>
+  <ol class="steps">
+    <li><div><h3>Descarga el archivo</h3><p>En la página de la última versión, toca el archivo que termina en <code>.apk</code>.</p></div></li>
+    <li><div><h3>Permite la instalación</h3><p>La primera vez, Android te pide permitir que tu navegador instale apps. Después puedes volver a desactivarlo.</p></div></li>
+    <li><div><h3>Abre Nemetonia</h3><p>Crea tu primer santuario. Cuando haya una versión nueva, la app te avisa en la pantalla Hoy.</p></div></li>
+  </ol>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p class="origin">Nemeton era el bosque sagrado de los celtas. Nemetonia es la tierra de los santuarios: los que cuidas en casa.</p>
+  <p>Gratis, sin anuncios y sin cuentas. Hecha por Luis, desarrollador independiente.</p>
+  <p><a href="privacidad.html">Política de privacidad</a></p>
+</div></footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
