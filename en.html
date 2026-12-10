@@ -1,29 +1,140 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nemetonia · Care for your aquariums, terrariums and vivariums</title>
-<meta name="description" content="Free app to log water parameters, get alerts based on your species and keep up with maintenance of aquariums, terrariums, vivariums and paludariums.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;500&display=swap"><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
-<body>
-<header><div class="wrap"><a class="lang" href="index.html">Español</a>
-<div class="label">Nemetonia</div>
-<h1>Your sanctuary, in order</h1>
-<p class="lead">A free app for aquariums, terrariums, vivariums and paludariums. Log your measurements, get alerts based on the species you keep, and never forget maintenance.</p>
-<a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a>
-<a class="btn alt" href="privacy.html">Privacy</a>
-</div></header>
-<main><div class="wrap">
-<h2>What it does</h2>
-<ul>
-<li>Keep your sanctuaries with photo and size.</li>
-<li>Over 140 species with water and climate ranges, every value with its source.</li>
-<li>Alerts when a reading doesn't suit your fish, frogs or reptiles.</li>
-<li>Maintenance reminders and a Today screen with what's due.</li>
-<li>Supplies inventory with low-stock notices.</li>
-<li>Works offline. Optional backup to your own Google Drive.</li>
-</ul>
-<h2>How to install</h2>
-<p>Download the latest <code>.apk</code> with the button above and open it on your Android phone. The first time, Android will ask you to allow installing apps from your browser. When a new version is out, the app tells you on the Today screen.</p>
-</div></main>
-<footer><div class="wrap">Nemetonia is free and has no ads. · <a href="privacy.html">Privacy policy</a></div></footer>
-</body></html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nemetonia · Care for your aquariums, terrariums, vivariums and paludariums</title>
+<meta name="description" content="Free Android app: log your measurements, get alerts based on the species you keep, and stay on top of maintenance for aquariums, terrariums, vivariums and paludariums.">
+<meta name="theme-color" content="#F3F4F0">
+<link rel="canonical" href="https://nemetonia.albertoknow.com/en.html">
+<link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/">
+<link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nemetonia · Your sanctuary, in order">
+<meta property="og:description" content="Free app for aquariums, terrariums, vivariums and paludariums. Measurements, species-based alerts and maintenance reminders.">
+<meta property="og:url" content="https://nemetonia.albertoknow.com/en.html">
+<meta property="og:image" content="https://nemetonia.albertoknow.com/icon-512.png">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Inter:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="home">
+
+<div class="hero-band">
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="en.html"><img src="favicon.svg" alt=""><span>Nemetonia</span></a>
+  <a class="lang" href="./" hreflang="es" lang="es">Español</a>
+</nav>
+<header class="hero">
+  <div class="hero-copy">
+    <h1>Your sanctuary, in order</h1>
+    <p class="lead">Log your measurements, get an alert when the water or climate doesn’t suit your species, and never forget a water change again.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a>
+      <a class="btn alt" href="#install">How to install</a>
+    </div>
+    <p class="cta-note">Free and ad-free. Version <span data-app-version>1.0.1</span>.</p>
+    <ul class="habitat-words" aria-label="For">
+      <li>Aquariums</li><li>Terrariums</li><li>Vivariums</li><li>Paludariums</li>
+    </ul>
+  </div>
+  <div class="phone-stage">
+    <div class="phone" role="img" aria-label="The app’s Today screen: a high GH alert for cherry shrimp and the day’s maintenance tasks.">
+      <div class="screen" aria-hidden="true">
+        <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="screen-body">
+          <div class="screen-title">Today</div>
+          <div class="s-label">Alerts</div>
+          <div class="alert-card"><b>GH 19 is outside the range of: Cherry shrimp</b><span>Living room aquarium</span></div>
+          <div class="s-label">Due today</div>
+          <div class="task"><div><div class="task-name">Water change</div><div class="task-where">Living room aquarium</div></div><div class="task-due">due today</div></div>
+          <div class="task"><div><div class="task-name">Misting</div><div class="task-where">Frog vivarium</div></div><div class="task-due late">1 day overdue</div></div>
+          <div class="s-label">Next 7 days</div>
+          <div class="task"><div><div class="task-name">Fertilization</div><div class="task-where">Paludarium</div></div><div class="task-due">due tomorrow</div></div>
+        </div>
+        <div class="tabbar"><span class="on"><i></i>Today</span><span><i></i>Sanctuaries</span><span><i></i>Supplies</span><span><i></i>Species</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+</div>
+
+<main>
+<section class="section" aria-labelledby="h-habitats">
+  <h2 id="h-habitats">Water, land or both</h2>
+  <p class="section-intro">Each sanctuary tracks what its habitat needs. An aquarium tracks water chemistry; a terrarium, air temperature and humidity; a paludarium, both.</p>
+  <ul class="habitats">
+    <li><h3>Aquarium</h3><p>Fish, shrimp, snails and aquatic plants.</p><p class="measures">pH, GH, KH, ammonia, nitrite, nitrate, water temperature</p></li>
+    <li class="land"><h3>Terrarium</h3><p>Reptiles and plants from drier climates.</p><p class="measures">Air temperature, humidity</p></li>
+    <li class="land"><h3>Vivarium</h3><p>Frogs, geckos and high-humidity tropical plants.</p><p class="measures">Air temperature, humidity</p></li>
+    <li class="mixed"><h3>Paludarium</h3><p>Part water, part land, in the same tank.</p><p class="measures">Water and air together</p></li>
+  </ul>
+  <p class="legend"><span>Water</span><span class="land">Land</span></p>
+</section>
+
+<div class="sources-band">
+<section class="section sources" aria-labelledby="h-sources">
+  <div>
+    <h2 id="h-sources">Every number has a source</h2>
+    <p class="section-intro">Each species’ ranges come from published care sheets and guides, and the app shows you where every value comes from. When sources disagree, you see it.</p>
+    <div class="facts">
+      <div><b data-species-count>146</b>species</div>
+      <div><b>244</b>cited sources</div>
+      <div><b>13</b>parameters</div>
+    </div>
+  </div>
+  <figure class="range-figure">
+    <div class="range-head">
+      <h3>Cherry shrimp<em>Neocaridina davidi</em></h3>
+      <div class="param">GH, general hardness (°dGH)</div>
+    </div>
+    <ul class="ranges">
+      <li><span class="src">Garnelio</span><span class="val">3–30</span><span class="track"><span class="bar" style="--a:3;--b:30"></span></span></li>
+      <li><span class="src">OATA care sheet</span><span class="val">4–18</span><span class="track"><span class="bar" style="--a:4;--b:18"></span></span></li>
+      <li><span class="src">Shrimp Science</span><span class="val">4–10</span><span class="track"><span class="bar" style="--a:4;--b:10"></span></span></li>
+      <li class="result"><span class="src">Nemetonia range, ideal 4–10</span><span class="val">4–18</span><span class="track"><span class="bar" style="--a:4;--b:18"></span><span class="bar ideal" style="--a:4;--b:10"></span></span></li>
+    </ul>
+    <div class="axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span></div>
+    <figcaption>At GH 19 the app warns you: it is above the cherry shrimp’s range. Between 10 and 18 it is within range, though outside the ideal.</figcaption>
+  </figure>
+</section>
+</div>
+
+<section class="section" aria-labelledby="h-features">
+  <h2 id="h-features">What it does for you</h2>
+  <div class="features">
+    <div><h3>Species-based alerts</h3><p>When you log a measurement, the app checks it against each inhabitant’s ranges and tells you who it affects.</p></div>
+    <div><h3>Maintenance reminders</h3><p>Water changes, filter cleaning, pruning, misting or feeding. The Today screen gathers what’s due.</p></div>
+    <div><h3>Measurement history</h3><p>Every reading for each sanctuary, so you can see how the water or climate changes over time.</p></div>
+    <div><h3>Supplies inventory</h3><p>Food, conditioner, fertilizer and more, with a notice when you’re running low.</p></div>
+    <div><h3>Works offline</h3><p>Everything is stored on your phone. No account or internet needed.</p></div>
+    <div><h3>Backup to your Google Drive</h3><p>If you want, keep a copy in your own Drive and restore it on another phone.</p></div>
+  </div>
+</section>
+
+<div class="install-band">
+<section class="section install" id="install" aria-labelledby="h-install">
+  <div>
+    <h2 id="h-install">Install it on Android</h2>
+    <p class="section-intro">For now Nemetonia is downloaded from here, not from Google Play.</p>
+    <div class="cta"><a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a></div>
+  </div>
+  <ol class="steps">
+    <li><div><h3>Download the file</h3><p>On the latest version’s page, tap the file ending in <code>.apk</code>.</p></div></li>
+    <li><div><h3>Allow the install</h3><p>The first time, Android asks you to let your browser install apps. You can turn that off again afterwards.</p></div></li>
+    <li><div><h3>Open Nemetonia</h3><p>Create your first sanctuary. When a new version is out, the app tells you on the Today screen.</p></div></li>
+  </ol>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p class="origin">Nemeton was the sacred grove of the Celts. Nemetonia is the land of sanctuaries: the ones you keep at home.</p>
+  <p>Free, ad-free and account-free. Made by Luis, an independent developer.</p>
+  <p><a href="privacy.html">Privacy policy</a></p>
+</div></footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
