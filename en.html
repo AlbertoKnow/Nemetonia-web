@@ -4,7 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nemetonia · Care for your aquariums, terrariums, vivariums and paludariums</title>
 <meta name="description" content="Free Android app: log your measurements, get alerts based on the species you keep, and stay on top of maintenance for aquariums, terrariums, vivariums and paludariums.">
-<meta name="theme-color" content="#F3F4F0">
+<meta name="theme-color" content="#F3F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#232723" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://nemetonia.albertoknow.com/en.html">
 <link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/">
 <link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/en.html">
@@ -16,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Inter:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body class="home">
@@ -24,7 +26,10 @@
 <div class="hero-band">
 <nav class="topbar" aria-label="Main">
   <a class="brand" href="en.html"><img src="favicon.svg" alt="" width="32" height="32"><span>Nemetonia</span></a>
+  <div class="topbar-end">
   <a class="lang" href="./" hreflang="es" lang="es">Español</a>
+  <button class="theme-toggle" type="button" data-to-dark="Switch to dark mode" data-to-light="Switch to light mode" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  </div>
 </nav>
 <header class="hero">
   <div class="hero-copy">
@@ -113,6 +118,33 @@
   </div>
 </section>
 
+<section class="section" id="screenshots" aria-labelledby="h-shots">
+  <h2 id="h-shots">See it in action</h2>
+  <p class="section-intro">Screenshots of the app on an Android phone.</p>
+  <ul class="shots" tabindex="0" aria-label="Screenshots, scroll to see more">
+    <li><figure><img src="img/screens/en/01-today.webp" width="1080" height="2340" loading="lazy" decoding="async" alt="Today screen: parameter alerts and pending maintenance tasks."><figcaption><b>Today</b><span>Alerts and the day's tasks on one screen.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/02-sanctuary.webp" width="1080" height="2340" loading="lazy" decoding="async" alt="Sanctuary detail with its inhabitants, latest measurements and tasks."><figcaption><b>Your sanctuary</b><span>Inhabitants, measurements and tasks for each one.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/03-measurement.webp" width="1080" height="2340" loading="lazy" decoding="async" alt="Form to log a measurement, warning about affected species."><figcaption><b>Log a measurement</b><span>The app tells you right away who it affects.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/04-history.webp" width="1080" height="2340" loading="lazy" decoding="async" alt="History chart of one parameter."><figcaption><b>History</b><span>How your water or climate changes over time.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/05-species.webp" width="1080" height="2340" loading="lazy" decoding="async" alt="Species profile with its ranges and cited sources."><figcaption><b>Species profiles</b><span>Ranges with the source of every value.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/06-supplies.webp" width="1080" height="2340" loading="lazy" decoding="async" alt="Supplies inventory with a low-stock warning."><figcaption><b>Supplies</b><span>A heads-up when something is running low.</span></figcaption></figure></li>
+  </ul>
+</section>
+
+<!-- Video: put the YouTube video id in data-yt and in the link, then remove "hidden". -->
+<div class="video-band" hidden>
+<section class="section video" aria-labelledby="h-video">
+  <div>
+    <h2 id="h-video">Nemetonia in one minute</h2>
+    <p class="section-intro">A short tour of the app: create a sanctuary, log a measurement and see the alert.</p>
+  </div>
+  <div>
+    <div class="yt" data-yt="VIDEO_ID"><a href="https://www.youtube.com/watch?v=VIDEO_ID" aria-label="Play video: Nemetonia in one minute"><img alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a></div>
+    <p class="video-note">The video loads from YouTube only when you play it.</p>
+  </div>
+</section>
+</div>
+
 <div class="install-band">
 <section class="section install" id="install" aria-labelledby="h-install">
   <div>
@@ -127,6 +159,17 @@
   </ol>
 </section>
 </div>
+
+<!-- Support: set the donation page URL in href, then remove "hidden". -->
+<section class="section support" id="support" aria-labelledby="h-support" hidden>
+  <div>
+    <h2 id="h-support">Support the project</h2>
+    <p class="section-intro">Nemetonia is free, ad-free and made by one person. If it helps you, you can support it with a voluntary contribution. Nothing in the app changes if you don't.</p>
+    <p class="section-intro">Your support helps with:</p>
+    <ul><li>Keeping the site and domain running</li><li>Publishing on Google Play</li><li>Adding more species, with their sources, to the catalog</li></ul>
+  </div>
+  <div><a class="btn support-btn" href="DONATION_URL" rel="noopener">Support Nemetonia</a></div>
+</section>
 </main>
 
 <footer><div class="wrap">
@@ -135,6 +178,6 @@
   <p><a href="privacy.html">Privacy policy</a></p>
 </div></footer>
 
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>

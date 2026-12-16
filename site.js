@@ -14,3 +14,59 @@
   fill('app/version.json', 'data-app-version', function (j) { return j.version; });
   fill('catalog/catalog.json', 'data-species-count', function (j) { return j.species_count; });
 })();
+
+// Light/dark theme. Follows the system until the visitor picks one with the
+// button; picking the same as the system goes back to following it.
+// The <head> sets data-theme before paint so the page never flashes.
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var colors = { light: '#F3F4F0', dark: '#232723' };
+  function system() { return mq && mq.matches ? 'dark' : 'light'; }
+  function current() { return root.getAttribute('data-theme') || system(); }
+  function sync() {
+    var t = current();
+    document.querySelectorAll('.theme-toggle').forEach(function (b) {
+      b.setAttribute('aria-label', b.getAttribute(t === 'dark' ? 'data-to-light' : 'data-to-dark'));
+      b.setAttribute('title', b.getAttribute('aria-label'));
+    });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      m.setAttribute('content', colors[t]);
+    });
+  }
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      try {
+        if (next === system()) { root.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+        else { root.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
+      } catch (e) { root.setAttribute('data-theme', next); }
+      sync();
+    });
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+  sync();
+})();
+
+// YouTube video: shows the thumbnail and a play button; the player (and its
+// cookies) only loads when the visitor taps it. Without JS the link opens YouTube.
+(function () {
+  document.querySelectorAll('.yt[data-yt]').forEach(function (box) {
+    var id = box.getAttribute('data-yt');
+    var link = box.querySelector('a');
+    if (!id || !link) return;
+    var img = link.querySelector('img');
+    if (img) img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+        '?autoplay=1&rel=0&playsinline=1&hl=' + (document.documentElement.lang || 'es');
+      f.title = link.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.replaceChild(f, link);
+      f.focus();
+    });
+  });
+})();
