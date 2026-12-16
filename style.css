@@ -175,7 +175,7 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 .shots:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .shots li{flex:0 0 auto;width:min(240px,64vw);scroll-snap-align:start}
 .shots figure{margin:0}
-.shots img{width:100%;height:auto;aspect-ratio:9/19.5;object-fit:cover;object-position:top;
+.shots img{width:100%;height:auto;aspect-ratio:9/20;object-fit:cover;object-position:top;
   border-radius:22px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 18px 40px -24px rgba(0,0,0,.35)}
 .shots figcaption{margin-top:16px}
 .shots figcaption b{display:block;font-family:var(--jost);font-weight:400;font-size:19px}
