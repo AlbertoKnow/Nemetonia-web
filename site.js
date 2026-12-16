@@ -21,7 +21,7 @@
 (function () {
   var root = document.documentElement;
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  var colors = { light: '#F3F4F0', dark: '#1B1F1B' };
+  var colors = { light: '#F3F4F0', dark: '#232723' };
   function system() { return mq && mq.matches ? 'dark' : 'light'; }
   function current() { return root.getAttribute('data-theme') || system(); }
   function sync() {
