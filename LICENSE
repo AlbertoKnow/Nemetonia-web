@@ -5,8 +5,9 @@ ESPAÑOL
 
 1. Qué cubre. Esta licencia cubre la aplicación Nemetonia (los archivos APK
    publicados en este repositorio y en https://nemetonia.albertoknow.com), el
-   código y el diseño de este sitio web, y la recopilación del catálogo de
-   especies (la selección, organización, textos y notas propias).
+   código y el diseño de este sitio web, y la recopilación de los catálogos
+   de especies y de productos (la selección, organización, textos y notas
+   propias).
 
 2. Lo que sí puedes hacer. Puedes descargar, instalar y usar la aplicación
    gratis, para tu uso personal y no comercial, en los dispositivos que
@@ -32,7 +33,12 @@ ESPAÑOL
 4. Datos de terceros. Los valores del catálogo (rangos de agua, tamaños,
    etc.) vienen de las fuentes que se citan en cada ficha; esas fuentes
    conservan sus derechos. Esta licencia no reclama derechos sobre los datos
-   de esas fuentes, solo sobre la recopilación propia.
+   de esas fuentes, solo sobre la recopilación propia. Lo mismo vale para el
+   catálogo de productos: los datos y dosis vienen de los manuales y
+   etiquetas de cada fabricante. Las marcas y nombres de productos son de
+   sus dueños; Nemetonia no está afiliada a ellos ni cuenta con su respaldo.
+   Sigue siempre la etiqueta de tu envase y, con medicamentos, consulta a un
+   veterinario.
 
 5. Componentes de terceros. La aplicación usa bibliotecas de código abierto
    (por ejemplo Flutter y sus paquetes), que siguen bajo sus propias
@@ -50,8 +56,8 @@ ENGLISH
 
 1. Scope. This licence covers the Nemetonia app (the APK files published in
    this repository and at https://nemetonia.albertoknow.com), the code and
-   design of this website, and the compilation of the species catalog (its
-   selection, arrangement, own texts and notes).
+   design of this website, and the compilation of the species and product
+   catalogs (their selection, arrangement, own texts and notes).
 
 2. What you may do. You may download, install and use the app free of
    charge, for your personal, non-commercial use, on any of your devices.
@@ -74,6 +80,10 @@ ENGLISH
 4. Third-party data. Catalog values (water ranges, sizes, etc.) come from
    the sources cited on each species sheet; those sources keep their rights.
    This licence claims no rights over their data, only over the compilation.
+   The same applies to the product catalog: its data and doses come from
+   each manufacturer's manuals and labels. Brands and product names belong
+   to their owners; Nemetonia is not affiliated with or endorsed by them.
+   Always follow your package's label and, for medications, ask a vet.
 
 5. Third-party components. The app uses open-source libraries (such as
    Flutter and its packages), which remain under their own licences.
