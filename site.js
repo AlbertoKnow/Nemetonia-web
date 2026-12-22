@@ -1,15 +1,23 @@
 // Fills the version and species count from the files the app itself reads.
+// Those values start hidden (.live); they show once filled, or with the
+// fallback in the HTML if the file can't be read within 3 seconds.
 (function () {
+  function reveal(els) {
+    els.forEach(function (el) { (el.closest('.live') || el).classList.add('ready'); });
+  }
   function fill(url, attr, pick) {
-    var els = document.querySelectorAll('[' + attr + ']');
-    if (!els.length || !window.fetch) return;
+    var els = Array.prototype.slice.call(document.querySelectorAll('[' + attr + ']'));
+    if (!els.length) return;
+    if (!window.fetch) return reveal(els);
+    var timer = setTimeout(function () { reveal(els); }, 3000);
     fetch(url, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         var v = j && pick(j);
         if (v) els.forEach(function (el) { el.textContent = v; });
       })
-      .catch(function () {});
+      .catch(function () {})
+      .then(function () { clearTimeout(timer); reveal(els); });
   }
   fill('app/version.json', 'data-app-version', function (j) { return j.version; });
   fill('catalog/catalog.json', 'data-species-count', function (j) { return j.species_count; });
