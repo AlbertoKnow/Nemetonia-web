@@ -40,6 +40,13 @@ ESPAÑOL
    Sigue siempre la etiqueta de tu envase y, con medicamentos, consulta a un
    veterinario.
 
+   Fotos. Las fotos de la carpeta media/ no están cubiertas por esta
+   licencia. Cada una conserva la licencia de su autor (CC0, dominio
+   público, CC BY o CC BY-SA), y la app muestra el autor, la licencia y un
+   enlace a la página de origen de cada foto. Solo se redimensionan; no se
+   modifican de otro modo. Las fotos con licencia "propia" son de
+   Alberto Know.
+
 5. Componentes de terceros. La aplicación usa bibliotecas de código abierto
    (por ejemplo Flutter y sus paquetes), que siguen bajo sus propias
    licencias.
@@ -84,6 +91,12 @@ ENGLISH
    each manufacturer's manuals and labels. Brands and product names belong
    to their owners; Nemetonia is not affiliated with or endorsed by them.
    Always follow your package's label and, for medications, ask a vet.
+
+   Photos. The photos in the media/ folder are not covered by this
+   licence. Each keeps its author's licence (CC0, public domain, CC BY or
+   CC BY-SA), and the app shows each photo's author, licence and a link to
+   its source page. They are only resized, not otherwise modified. Photos
+   marked "own" are by Alberto Know.
 
 5. Third-party components. The app uses open-source libraries (such as
    Flutter and its packages), which remain under their own licences.
