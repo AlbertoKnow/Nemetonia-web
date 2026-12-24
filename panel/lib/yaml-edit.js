@@ -76,7 +76,8 @@ const flow = (v) =>
       : scalar(v);
 
 const leafy = (v) => !isObj(v) && !(Array.isArray(v) && v.some((x) => typeof x === 'object' && x));
-const flowable = (v) => leafy(v) || (isObj(v) && Object.values(v).every(leafy));
+// Entries with an id (products, sources) are records: one key per line.
+const flowable = (v) => leafy(v) || (isObj(v) && !('id' in v) && Object.values(v).every(leafy));
 
 /// What follows `key:` in a block map whose keys start at column [indent].
 function block(v, indent) {
@@ -99,6 +100,13 @@ function parse(text) {
 }
 export const read = (text) => parse(text).toJS();
 
+/// A new file holding the map [v].
+export function write(v) {
+  const out = `${Object.entries(v).filter(([, x]) => x !== undefined).map(([k, x]) => `${scalar(k)}:${block(x, 0)}`).join('\n')}\n`;
+  if (!same(prune(read(out)), prune(v))) throw new Error('El archivo no se pudo escribir con seguridad');
+  return out;
+}
+
 const child = (node, key) =>
   isMap(node) ? node.items.find((p) => (isScalar(p.key) ? p.key.value : p.key) === key)?.value
     : isSeq(node) ? node.items[key] : undefined;
@@ -118,6 +126,12 @@ const eol = (text, at) => { const i = text.indexOf('\n', at); return i < 0 ? tex
 function applyOne(text, { op, path, value }) {
   const root = parse(text).contents;
   const cut = (from, to, s) => text.slice(0, from) + s + text.slice(to);
+  // `list: []` becomes a block list with its first entry, and the other way
+  // round when the last one goes.
+  const list = getAt(root.toJSON(), op === 'append' ? path : path.slice(0, -1));
+  if (path.length && Array.isArray(list) && ((op === 'append' && !list.length) || (op === 'delete' && list.length === 1))) {
+    return op === 'append' ? applyOne(text, { op: 'set', path, value: [value] }) : applyOne(text, { op: 'set', path: path.slice(0, -1), value: [] });
+  }
   let node = root;
   let inFlow = false;
   const walk = op === 'append' ? path : path.slice(0, -1);
@@ -141,6 +155,11 @@ function applyOne(text, { op, path, value }) {
   const key = path.at(-1);
   if (isSeq(node)) {
     const old = node.items[key];
+    if (op === 'delete' && old && !inFlow) {
+      const from = text.lastIndexOf('\n', old.range[0] - 1) + 1;
+      if (!/^\s*-\s+$/.test(text.slice(from, old.range[0]))) throw new Error(`No se puede quitar ${path.join('.')}`);
+      return cut(from, Math.min(eol(text, endOf(old)) + 1, text.length), '');
+    }
     if (op !== 'set' || !old) throw new Error(`No se puede editar ${path.join('.')}`);
     return cut(old.range[0], endOf(old), inFlow || flowable(value) ? flow(value) : item(value, column(text, node.range[0])));
   }
@@ -183,7 +202,7 @@ function applyOne(text, { op, path, value }) {
   const colon = text.indexOf(':', pair.key.range[1]) + 1;
   if (empty) return cut(colon, colon, inFlow ? ` ${flow(value)}` : block(value, indent));
   const wasQuoted = isScalar(old) && /^QUOTE/.test(old.type) && typeof value === 'string';
-  if (inFlow || old.flow) return cut(old.range[0], old.range[1], wasQuoted ? scalar(value, true) : flow(value));
+  if (inFlow || (old.flow && (old.items.length || flowable(value)))) return cut(old.range[0], old.range[1], wasQuoted ? scalar(value, true) : flow(value));
   if (isScalar(old) && !/^BLOCK/.test(old.type) && leafy(value) && !Array.isArray(value)) {
     return cut(old.range[0], old.range[1], scalar(value, wasQuoted));
   }
@@ -201,7 +220,7 @@ export function applyToJs(js, { op, path, value }) {
   }
   const parent = getAt(root, path.slice(0, -1));
   const key = path.at(-1);
-  if (op === 'delete') delete parent[key];
+  if (op === 'delete') Array.isArray(parent) ? parent.splice(key, 1) : delete parent[key];
   else if (op === 'rename') { parent[value] = parent[key]; delete parent[key]; } else parent[key] = clone(value);
   return root;
 }

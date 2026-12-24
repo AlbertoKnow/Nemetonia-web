@@ -13,6 +13,7 @@ button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 button{min-height:44px;cursor:pointer;background:none;border:1.5px solid var(--ink);padding:0 16px}
 button.main{background:var(--ink);color:var(--bg)}
 button.link{border:0;color:var(--moss);padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+button.bad{border-color:var(--bad);color:var(--bad)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--moss);outline-offset:2px}
 input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9px 12px;background:var(--bg);border:1px solid var(--edge)}
@@ -29,8 +30,9 @@ label>:is(input,select,textarea){margin-top:4px;color:var(--ink);font-size:16px}
 .side{border-right:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--soft);min-height:0}
 .find{padding:14px 16px;display:grid;gap:10px}
 .tabs{display:flex}
-.tabs button{flex:1;padding:0 4px;border:0;border-bottom:2px solid var(--line);color:var(--dim)}
+.tabs button{flex:auto;padding:0 4px;border:0;border-bottom:2px solid var(--line);color:var(--dim)}
 .tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:500}
+.count{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .list{overflow:auto}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;border:0;border-top:1px solid var(--line);padding:9px 16px}
 .row[aria-current=true]{background:var(--bg);box-shadow:inset 3px 0 var(--moss)}
@@ -69,6 +71,8 @@ section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
 .src[open]{border-color:var(--moss)}
 .src .stack{padding:6px 0 10px}
 .src .links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.line{display:flex;gap:12px;align-items:center}.line input{flex:1}.line>:last-child{flex:none}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
 .warn{color:var(--bad);background:var(--badbg);padding:8px 12px;font-size:14px}
 .warn:empty{display:none}
 dialog{width:min(680px,calc(100vw - 32px));max-height:86vh;border:1px solid var(--edge);background:var(--bg);color:var(--ink);padding:24px;overflow:auto}

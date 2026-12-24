@@ -1,5 +1,5 @@
 // The page: sign-in, list, card editor, review and publication.
-import { DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, sourceCard, sourceKey, sourcesFile, tidy } from './lib/catalog.js';
+import { DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js';
 import { clone, getAt, prune, same } from './lib/yaml-edit.js';
 import { GitHub } from './lib/github.js';
 import * as store from './lib/store.js';
@@ -27,7 +27,7 @@ let files = new Map();
 let parameters = [];
 let cards = [];
 let byKey = new Map();
-const drafts = new Map(); // key → {key, t, of?, file, base, work, clash?}
+const drafts = new Map(); // key → {key, t, of?, file, base, work, clash?, gone?}
 const urls = new Map(); // media path → object URL
 const openRows = new Set();
 let tab = 'species';
@@ -36,20 +36,44 @@ let limit = 80;
 
 // ---------- data ----------
 
-const workOf = (c) => drafts.get(c.key)?.work ?? c.base;
+const workOf = (c) => drafts.get(c.key)?.work ?? c.base ?? {};
+const isGone = (c) => !!drafts.get(c.key)?.gone;
+const alive = (t) => cards.filter((c) => c.t === t && !isGone(c));
+const productsOf = (c) => alive('product').filter((p) => p.file === c.file);
+const usersOf = (c) => alive(c.of).filter((x) => cited(workOf(x)).has(workOf(c).id));
 const ctx = {
-  source: (k) => { const c = byKey.get(k); return c && workOf(c); },
-  nameTaken: (n, k) => cards.some((c) => c.t === 'species' && c.key !== k && workOf(c).scientific_name?.trim().toLowerCase() === n.trim().toLowerCase()),
+  source: (k) => { const c = byKey.get(k); return c && !isGone(c) ? workOf(c) : undefined; },
+  nameTaken: (n, k) => alive('species').some((c) => c.key !== k && speciesFile(workOf(c).scientific_name ?? '') === speciesFile(n)),
+  brand: (c) => { const b = byKey.get(brandKey(c.file)); return b && !isGone(b) ? workOf(b) : undefined; },
+  modelTaken: (m, c) => productsOf(c).some((p) => p.key !== c.key && searchKey(workOf(p).model ?? '') === searchKey(m)),
+  brandTaken: (n, k) => alive('brand').some((b) => b.key !== k && searchKey(workOf(b).name ?? '') === searchKey(n)),
   medium: (code) => parameters.find((p) => p.code === code)?.medium,
 };
-const nameOf = (c) => { const w = workOf(c); return (c.t === 'species' ? w.names?.es?.common || w.scientific_name : c.t === 'product' ? w.model : w.title) || 'Sin nombre'; };
+const brandName = (c) => { const b = byKey.get(brandKey(c.file)); return (b && workOf(b).name) || ''; };
+const nameOf = (c) => { const w = workOf(c); return (c.t === 'species' ? w.names?.es?.common || w.scientific_name : c.t === 'product' ? w.model : c.t === 'brand' ? w.name : w.title) || 'Sin nombre'; };
 const subOf = (c) => {
   const w = workOf(c);
   if (c.t === 'species') return w.scientific_name;
-  if (c.t === 'product') return `${c.brand} · ${value(w.equipment_kind ?? w.supply_category)}`;
+  if (c.t === 'product') return `${brandName(c)} · ${value(w.equipment_kind ?? w.supply_category) ?? ''}`;
+  if (c.t === 'brand') { const n = productsOf(c).length; return n === 1 ? '1 producto' : `${n} productos`; }
   return `${c.of === 'species' ? 'Especies' : 'Productos'}${w.author ? ` · ${w.author}` : ''}`;
 };
-const problems = (c) => (drafts.has(c.key) ? check(c, tidy(c, workOf(c), today()), ctx) : []);
+/// Why [c] can't be deleted yet, or ''.
+function inUse(c) {
+  if (c.t === 'brand') {
+    const n = productsOf(c).length;
+    return n ? `Todavía tiene ${n === 1 ? '1 producto' : `${n} productos`}. Elimínalos primero.` : '';
+  }
+  if (c.t !== 'source') return '';
+  const n = usersOf(c).length;
+  if (n) return `La ${n === 1 ? 'usa 1 ficha' : `usan ${n} fichas`}. Quítala primero de ahí.`;
+  return c.of === 'species' && cited(parameters).has(workOf(c).id) ? 'La usan los límites generales del agua, que no se editan aquí.' : '';
+}
+function problems(c) {
+  if (!drafts.has(c.key)) return [];
+  if (isGone(c)) return inUse(c) ? [{ path: [], msg: inUse(c) }] : [];
+  return check(c, tidy(c, workOf(c), today()), ctx);
+}
 
 async function pool(items, size, fn) {
   const queue = [...items];
@@ -79,9 +103,10 @@ async function load(status) {
   byKey = new Map(cards.map((c) => [c.key, c]));
   for (const d of [...drafts.values()]) {
     const card = byKey.get(d.key);
+    if (d.gone && !card) { await drop(d.key); continue; }
     const next = rebase(d, card?.base);
     if (next) {
-      if (next.base && !draftOps(next).length) await drop(d.key);
+      if (next.base && !next.gone && !draftOps(next).length) await drop(d.key);
       else await save({ ...next, clash: false });
     } else await save({ ...d, clash: true });
     if (!card) addCard(d);
@@ -90,7 +115,7 @@ async function load(status) {
   if (cur) cur = byKey.get(cur.key) ?? null;
 }
 function addCard(d) {
-  const c = d.t === 'source' ? sourceCard(d.of, d.work) : { key: d.key, t: d.t, file: d.file, base: d.base, brand: '', lines: [] };
+  const c = { key: d.key, t: d.t, of: d.of, file: d.file, base: d.base };
   cards.push(c);
   byKey.set(c.key, c);
   return c;
@@ -180,8 +205,7 @@ async function addPhotos(list) {
       continue;
     }
     const w = workOf(card);
-    const slug = (w.scientific_name ?? `${card.brand} ${w.model}`).normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-    const file = `${slug}_${crypto.randomUUID().slice(0, 8)}.jpg`;
+    const file = `${slug(w.scientific_name ?? `${brandName(card)} ${w.model}`)}_${crypto.randomUUID().slice(0, 8)}.jpg`;
     await store.put('photos', mediaDir(card.t) + file, blob);
     edit(card, (x) => { (x.photos ??= []).push({ file, author: REVIEWER, license: 'own' }); });
   }
@@ -194,6 +218,7 @@ async function addPhotos(list) {
 const FILTERS = {
   species: [['', 'Todas'], ['nophoto', 'Sin foto'], ['nodesc', 'Sin descripción'], ['changed', 'Con cambios'], ['off', 'Ocultas']],
   product: [['', 'Todos'], ['nophoto', 'Sin foto'], ['changed', 'Con cambios'], ['off', 'Ocultos']],
+  brand: [['', 'Todas'], ['changed', 'Con cambios']],
   source: [['', 'Todas'], ['species', 'De especies'], ['product', 'De productos'], ['changed', 'Con cambios']],
 };
 const plain = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -224,7 +249,7 @@ function drawList() {
   $('list').innerHTML = found.slice(0, limit).map((c) => {
     const w = workOf(c);
     const p = w.photos?.[0];
-    const state = drafts.has(c.key) ? (problems(c).length || drafts.get(c.key).clash ? 'Por corregir' : 'Editado') : c.t !== 'source' && !w.published ? 'Oculto' : '';
+    const state = isGone(c) ? (problems(c).length || drafts.get(c.key).clash ? 'Por corregir' : 'Se elimina') : drafts.has(c.key) ? (problems(c).length || drafts.get(c.key).clash ? 'Por corregir' : 'Editado') : 'published' in w && !w.published ? 'Oculto' : '';
     return `<button class="row" data-key="${esc(c.key)}" aria-current="${c === cur}"><span class="pic">${p ? `<img alt="" data-photo="${esc(mediaDir(c.t) + p.file)}">` : c.t === 'species' ? LEAF : BOX}</span><span><b>${esc(nameOf(c))}</b><small>${esc(subOf(c))}</small></span><i>${state}</i></button>`;
   }).join('') + (found.length > limit ? '<button class="link more" id="more">Mostrar más</button>' : '');
   fillPhotos();
@@ -235,6 +260,7 @@ function setTab(t) {
   document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
   $('f').innerHTML = FILTERS[t].map(([a, b]) => `<option value="${a}">${b}</option>`).join('');
   $('q').value = '';
+  $('add').textContent = { species: 'Agregar especie', product: 'Agregar producto', brand: 'Agregar marca', source: 'Agregar fuente' }[t];
 }
 
 // ---------- card editor ----------
@@ -298,7 +324,7 @@ function speciesHtml(w) {
   const free = parameters.filter((p) => !(p.code in (w.ranges ?? {})) && w.habitats?.includes(p.medium === 'air' ? 'terrestrial' : 'aquatic'));
   const lists = { care_level: ['easy', 'moderate', 'advanced'], temperament: ['peaceful', 'semi_aggressive', 'aggressive'] };
   return `<section><h3>Nombres y descripción</h3>${input(['scientific_name'])}${warnAt(['scientific_name'])}<div class="two gap">${['es', 'en'].map((l) => `<div class="stack"><h4>${field(l)}</h4>${input(['names', l, 'common'])}${warnAt(['names', l, 'common'])}${input(['names', l, 'other'], { kind: 'csv' })}${input(['names', l, 'description'], { long: true, hint: 'Aún no tiene descripción' })}</div>`).join('')}</div></section>
-  <section><h3>Clasificación</h3><div class="stack">${input(['taxon_group'], { options: ['fish', 'invertebrate', 'amphibian', 'reptile', 'aquatic_plant', 'terrestrial_plant', 'moss', 'other'] })}${warnAt(['taxon_group'])}${checks(['habitats'], ['aquatic', 'terrestrial'])}${warnAt(['habitats'])}${checks(['water_types'], ['freshwater', 'brackish', 'saltwater'])}</div></section>
+  <section><h3>Clasificación</h3><div class="stack">${input(['taxon_group'], { options: TAXA[w.kind] ?? TAXA.animal })}${warnAt(['taxon_group'])}${checks(['habitats'], ['aquatic', 'terrestrial'])}${warnAt(['habitats'])}${checks(['water_types'], ['freshwater', 'brackish', 'saltwater'])}</div></section>
   <section><h3>Datos y sus fuentes</h3>${facts.map((f) => `<div class="val">${input([f], NUMERIC.has(f) ? { kind: 'num' } : { options: lists[f] })}${warnAt([f])}${sources(['facts', f, 'sources'], ['value'], 'text')}</div>`).join('')}
   ${(plant ? Object.keys(PLANT_TRAITS) : ['lifespan_years']).map((t) => `<div class="val">${t === 'placement' ? checks(['traits', t, 'value'], PLANT_TRAITS[t], true) : input(['traits', t, 'value'], { label: field(t), options: PLANT_TRAITS[t] })}${warnAt(['traits', t])}${sources(['traits', t, 'sources'], ['value'], 'text')}</div>`).join('')}</section>
   <section><h3>Rangos y sus fuentes</h3>${Object.keys(w.ranges ?? {}).map((k) => `<div class="val"><header><h4>${field(k)}</h4><button class="link" data-drop="${P(['ranges', k])}">Quitar rango</button></header><div class="four">${['min', 'max', 'ideal_min', 'ideal_max'].map((x) => input(['ranges', k, x], { kind: 'num' })).join('')}</div>${input(['ranges', k, 'rationale'], { label: 'Cómo se eligió (se lee en la app)' })}${warnAt(['ranges', k])}${sources(['ranges', k, 'sources'], ['min', 'max'])}</div>`).join('')}
@@ -307,7 +333,9 @@ function speciesHtml(w) {
 
 function productHtml(w) {
   const equipment = w.kind === 'equipment';
-  return `<section><h3>Nombre</h3><div class="two">${input(['model'])}${input(['line'], { options: cur.lines })}${input(['aliases'], { kind: 'csv' })}${equipment ? '' : input(['package_sizes'], { kind: 'nums', label: `${field('package_sizes')} (${w.unit})` })}</div>${warnAt(['model'])}${toggle('discontinued', 'Ya no se fabrica')}</section>
+  const type = equipment ? 'equipment_kind' : 'supply_category';
+  return `<section><h3>Nombre</h3><div class="two">${input(['model'])}${input(['line'], { options: ctx.brand(cur)?.lines ?? [] })}${input(['aliases'], { kind: 'csv' })}${equipment ? '' : input(['package_sizes'], { kind: 'nums', label: `${field('package_sizes')} (${w.unit})` })}</div>${warnAt(['model'])}${warnAt(['line'])}${warnAt(['package_sizes'])}${toggle('discontinued', 'Ya no se fabrica')}</section>
+  <section><h3>Clasificación</h3><div class="stack"><div class="two">${input([type], { options: KINDS[w.kind] })}${equipment ? '' : input(['unit'], { options: UNITS })}</div>${warnAt([type])}${warnAt(['unit'])}${checks(['habitats'], ['aquatic', 'terrestrial'])}${checks(['water_types'], ['freshwater', 'brackish', 'saltwater'])}</div></section>
   <section><h3>Datos y sus fuentes</h3>${equipment ? SPECS.map((f) => `<div class="val">${input(['specs', f, 'value'], { kind: 'num', label: field(f) })}${warnAt(['specs', f])}${sources(['specs', f, 'sources'], ['value'])}</div>`).join('') : ''}
   <div class="val"><h4>Medidas</h4><div class="four">${DIMS.map((f) => input(['dimensions', f], { kind: 'num' })).join('')}</div>${warnAt(['dimensions'])}${sources(['dimensions', 'sources'], DIMS)}</div></section>
   ${equipment ? '' : `<section><h3>Dosis oficiales</h3>${(w.doses ?? []).map((d, i) => `<div class="val"><header><h4>${esc(value(d.purpose) ?? 'Dosis')}</h4><button class="link" data-cut="${P(['doses'])}" data-i="${i}">Quitar dosis</button></header><div class="two">${input(['doses', i, 'purpose'], { options: DOSE_PURPOSES })}${input(['doses', i, 'amount'], { kind: 'num', label: `Cantidad (${w.unit})` })}${input(['doses', i, 'per_volume_l'], { kind: 'num' })}${input(['doses', i, 'interval_days'], { kind: 'num' })}${input(['doses', i, 'treatment_days'], { kind: 'num' })}</div><div class="two">${input(['doses', i, 'note', 'es'], { label: 'Nota en español' })}${input(['doses', i, 'note', 'en'], { label: 'Nota en inglés' })}</div>${warnAt(['doses', i])}${sources(['doses', i, 'sources'], ['amount', 'per_volume_l', 'interval_days', 'treatment_days'])}</div>`).join('')}
@@ -315,9 +343,19 @@ function productHtml(w) {
   <section>${checks(['warnings'], ['toxic_to_invertebrates', 'harms_plants', 'remove_carbon', 'turn_off_uv', 'increase_aeration', 'scaleless_fish_caution'])}</section>`}`;
 }
 
+function brandHtml(w) {
+  const own = productsOf(cur);
+  return `<section><h3>Datos</h3><div class="two">${input(['name'])}${input(['website'])}</div>${warnAt(['name'])}${warnAt(['website'])}</section>
+  <section><h3>Líneas</h3><div class="stack">${(w.lines ?? []).map((l, i) => {
+    const n = own.filter((p) => searchKey(workOf(p).line ?? '') === searchKey(l)).length;
+    return `<div class="line"><input data-line="${i}" value="${esc(l)}" aria-label="Línea ${i + 1}" autocomplete="off">${n ? `<span class="muted">${n === 1 ? '1 producto' : `${n} productos`}</span>` : `<button class="link" data-cut="${P(['lines'])}" data-i="${i}">Quitar</button>`}</div>`;
+  }).join('')}<label>Agregar una línea<input id="add-line" autocomplete="off" placeholder="Escribe el nombre y presiona Enter"></label></div>${warnAt(['lines'])}</section>
+  <section><h3>Productos</h3><button class="link" data-new="product">Agregar producto de esta marca</button><div>${own.map((c) => `<button class="link" data-go="${esc(c.key)}">${esc(nameOf(c))}</button>`).join(' ')}</div></section>`;
+}
+
 const TYPES = { species: ['website', 'book', 'paper', 'database'], product: ['website', 'manual', 'label', 'datasheet'] };
 function sourceHtml(w) {
-  const used = cards.filter((c) => c.t === cur.of && cited(workOf(c)).has(w.id));
+  const used = usersOf(cur);
   return `<section class="stack"><div class="two">${input(['title'])}${input(['author'])}${input(['url'])}${input(['type'], { options: TYPES[cur.of] })}</div>${input(['license'])}${warnAt(['title'])}${warnAt(['url'])}${warnAt(['license'])}${/^https?:\/\//.test(w.url ?? '') ? `<p><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">Abrir la fuente</a></p>` : ''}</section>
   <section><h3>${used.length === 1 ? 'La usa 1 ficha' : `La usan ${used.length} fichas`}</h3>${used.slice(0, 60).map((c) => `<button class="link" data-go="${esc(c.key)}">${esc(nameOf(c))}</button>`).join(' ')}${used.length > 60 ? `<p class="muted">y ${used.length - 60} más</p>` : ''}</section>`;
 }
@@ -325,14 +363,24 @@ function sourceHtml(w) {
 function pane(keep) {
   const el = $('pane');
   const y = el.scrollTop;
-  if (!cur) { el.innerHTML = '<p class="muted">Elige una ficha de la lista.</p>'; return; }
+  if (!cur) { $('wrap').classList.remove('open'); el.innerHTML = '<p class="muted">Elige una ficha de la lista.</p>'; return; }
   const w = workOf(cur);
   const d = drafts.get(cur.key);
-  el.innerHTML = `<button class="link back" id="back">Volver a la lista</button>
-    <div class="head"><div><h2 id="name"></h2><p id="sub"></p></div>${cur.t === 'source' ? '' : toggle('published', 'Visible en la app')}</div>
+  const back = '<button class="link back" id="back">Volver a la lista</button>';
+  if (d?.gone) {
+    el.innerHTML = `${back}<div class="head"><div><h2 id="name"></h2><p id="sub"></p></div></div>
+      <p class="gap">Se eliminará cuando publiques.</p>${d.clash ? '<p class="warn gap">Esta ficha cambió fuera del panel después de que la marcaras. <button class="link" data-keep="1">Eliminarla de todos modos</button></p>' : ''}${warnAt([])}
+      <div id="undo" class="gap"><button data-undo="1">No eliminar</button></div>`;
+    refresh();
+    return;
+  }
+  const visible = cur.t === 'species' || cur.t === 'product';
+  el.innerHTML = `${back}
+    <div class="head"><div><h2 id="name"></h2><p id="sub"></p></div>${visible ? toggle('published', 'Visible en la app') : ''}</div>
     ${d?.clash ? '<div class="warn gap">Esta ficha también cambió fuera del panel. <button class="link" data-keep="1">Quedarme con lo mío</button><button class="link" data-undo="1">Usar la otra versión</button></div>' : ''}
-    <div id="undo" class="gap"><button class="link" data-undo="1">Deshacer los cambios de esta ficha</button></div>
-    ${cur.t === 'source' ? sourceHtml(w) : photosHtml(w) + (cur.t === 'species' ? speciesHtml(w) : productHtml(w))}`;
+    <div id="undo" class="gap"><button class="link" data-undo="1">${d && !d.base ? 'Descartar esta ficha nueva' : 'Deshacer los cambios de esta ficha'}</button></div>
+    ${cur.t === 'source' ? sourceHtml(w) : cur.t === 'brand' ? brandHtml(w) : photosHtml(w) + (cur.t === 'species' ? speciesHtml(w) : productHtml(w))}
+    <section class="acts">${cur.t === 'product' ? '<button id="copy">Duplicar</button>' : ''}${d && !d.base ? '' : '<button class="bad" id="remove">Eliminar</button>'}</section>`;
   refresh();
   el.scrollTop = keep ? y : 0;
   fillPhotos();
@@ -376,6 +424,12 @@ $('pane').addEventListener('change', (e) => {
   const t = e.target;
   const d = t.dataset;
   if (t.id === 'file') { addPhotos([...t.files]); return; }
+  if (t.id === 'add-line') {
+    const name = t.value.trim();
+    if (name) { edit(cur, (w) => { (w.lines ??= []).push(name); }); pane(true); $('add-line').focus(); drawList(); }
+    return;
+  }
+  if (d.line) { renameLine(Number(d.line), t.value.trim()); return; }
   if (t.id === 'add-range') { edit(cur, (w) => { (w.ranges ??= {})[t.value] = { sources: [] }; }); pane(true); return; }
   if (d.p) {
     const path = JSON.parse(d.p);
@@ -409,9 +463,13 @@ $('pane').addEventListener('click', async (e) => {
   const d = t.dataset;
   if (t.id === 'back') { $('wrap').classList.remove('open'); return; }
   if (d.go) { openCard(d.go); return; }
+  if (d.new) { newProduct(cur); return; }
+  if (t.id === 'copy') { copyProduct(cur); return; }
+  if (t.id === 'remove') { askRemove(cur); return; }
   if (d.cite) { pickSource(JSON.parse(d.cite)); return; }
   if (d.undo) {
     const isNew = !drafts.get(cur.key)?.base;
+    if (isNew && inUse(cur)) { say('Todavía no se puede descartar', inUse(cur)); return; }
     await drop(cur.key);
     if (isNew) { cards = cards.filter((c) => c !== cur); byKey.delete(cur.key); cur = null; $('wrap').classList.remove('open'); }
   } else if (d.keep) await save({ ...drafts.get(cur.key), base: cur.base, clash: false });
@@ -427,7 +485,7 @@ $('pane').addEventListener('click', async (e) => {
 $('pane').addEventListener('dragover', (e) => e.preventDefault());
 $('pane').addEventListener('drop', (e) => {
   e.preventDefault();
-  if (cur && cur.t !== 'source' && e.dataTransfer.files.length) addPhotos([...e.dataTransfer.files]);
+  if (cur && $('file') && e.dataTransfer.files.length) addPhotos([...e.dataTransfer.files]);
 });
 
 // ---------- dialogs ----------
@@ -462,24 +520,10 @@ function pickSource(path) {
     pane(true);
     drawList();
   };
-  const all = cards.filter((c) => c.t === 'source' && c.of === of);
+  const all = alive('source').filter((c) => c.of === of);
   dialog(`<h3>Agregar fuente</h3><label>Buscar entre las que ya existen<input id="s-q" type="search" autocomplete="off"></label><div class="pick" id="s-list"></div><div class="end"><button data-do="close">Cancelar</button><button data-do="fresh">Crear una nueva</button></div>`, {
     pick: ({ id }) => cite(id),
-    fresh: () => dialog(`<h3>Fuente nueva</h3><div class="stack"><label>Título<input id="s-title"></label><label>Enlace<input id="s-url" inputmode="url" placeholder="https://"></label><label>Autor o empresa<input id="s-author"></label><label>Tipo<select id="s-type">${TYPES[of].map((t) => `<option value="${t}">${value(t)}</option>`).join('')}</select></label><label>Licencia<input id="s-license" value="All rights reserved; values cited with attribution, no text copied"></label></div><p class="warn gap" id="s-err"></p><div class="end"><button data-do="close">Cancelar</button><button class="main" data-do="create">Crear y agregar</button></div>`, {
-      create: async () => {
-        const v = (k) => $(`s-${k}`).value.trim();
-        const slug = plain(v('title')).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48) || 'fuente';
-        let id = slug;
-        for (let i = 2; byKey.has(`source:${of}:${id}`); i++) id = `${slug}_${i}`;
-        const work = prune({ id, type: v('type'), title: v('title'), author: v('author'), url: v('url'), license: v('license'), accessed_at: today() });
-        const d = { key: `source:${of}:${id}`, t: 'source', of, file: sourcesFile(of), base: null, work };
-        const errs = check({ t: 'source' }, work, ctx);
-        if (errs.length) { $('s-err').textContent = errs.map((x) => x.msg).join(' '); return; }
-        await save(d);
-        addCard(d);
-        cite(id);
-      },
-    }),
+    fresh: () => newSource(of, (d) => cite(d.work.id)),
   });
   const draw = () => {
     const q = plain($('s-q').value.trim());
@@ -490,11 +534,119 @@ function pickSource(path) {
   draw();
 }
 
+// ---------- new, copied and deleted cards ----------
+
+const options = (list, on) => list.map((x) => `<option value="${esc(x)}"${x === on ? ' selected' : ''}>${esc(value(x))}</option>`).join('');
+/// A dialog with a form. [make] returns the draft, or a text saying what is
+/// missing.
+function form(title, fields, make, then = (d) => openCard(d.key)) {
+  let busy = false;
+  const create = async () => {
+    if (busy) return;
+    const d = make((id) => $(id).value.trim());
+    if (typeof d === 'string') { $('new-err').textContent = d; return; }
+    busy = true;
+    addCard({ ...d, base: null });
+    await save({ ...d, base: null });
+    close();
+    then(d);
+  };
+  dialog(`<h3>${title}</h3><form class="stack" id="new">${fields}<p class="warn" id="new-err" role="alert"></p><div class="end"><button type="button" data-do="close">Cancelar</button><button class="main">Agregar</button></div></form>`);
+  $('new').onsubmit = (e) => { e.preventDefault(); create(); };
+}
+const errorsIn = (errs, paths) => errs.filter((e) => paths.includes(e.path[0])).map((e) => e.msg).join(' ');
+
+function newSpecies() {
+  form('Especie nueva', `<label>Nombre científico<input id="new-name" autocomplete="off" placeholder="Paracheirodon innesi"></label><label>Qué es<select id="new-kind">${options(['animal', 'plant'])}</select></label><label>Grupo<select id="new-group">${options(TAXA.animal)}</select></label><label>Dónde vive<select id="new-habitat"><option value="aquatic">En el agua</option><option value="terrestrial">En tierra</option><option value="aquatic,terrestrial">En ambos</option></select></label>`, (v) => {
+    const name = v('new-name').replace(/\s+/g, ' ');
+    if (!/^[A-Z][a-z]+ \S/.test(name)) return 'Escribe el género y la especie, por ejemplo Betta splendens.';
+    const id = crypto.randomUUID();
+    const d = { key: `species:${id}`, t: 'species', file: speciesFile(name), work: { id, scientific_name: name, published: true, kind: v('new-kind'), taxon_group: v('new-group'), habitats: v('new-habitat').split(',') } };
+    return errorsIn(check(d, d.work, ctx), ['scientific_name']) || d;
+  });
+  $('new-kind').onchange = (e) => { $('new-group').innerHTML = options(TAXA[e.target.value]); };
+}
+
+function newProduct(brand) {
+  const brands = alive('brand').sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'es'));
+  form('Producto nuevo', `<label>Marca<select id="new-brand">${brand ? '' : '<option value="">Elige la marca</option>'}${brands.map((b) => `<option value="${esc(b.file)}"${b === brand ? ' selected' : ''}>${esc(nameOf(b))}</option>`).join('')}</select></label><p class="muted">¿No está la marca? Agrégala primero en la pestaña Marcas.</p><label>Modelo<input id="new-model" autocomplete="off"></label><label>Tipo<select id="new-type"><option value="">Elige el tipo</option><optgroup label="Equipos">${KINDS.equipment.map((k) => `<option value="equipment ${k}">${esc(value(k))}</option>`).join('')}</optgroup><optgroup label="Insumos">${KINDS.supply.map((k) => `<option value="supply ${k}">${esc(value(k))}</option>`).join('')}</optgroup></select></label><label id="new-unit-row" hidden>Se mide en<select id="new-unit">${options(UNITS)}</select></label>`, (v) => {
+    if (!v('new-brand')) return 'Elige la marca.';
+    if (!v('new-type')) return 'Elige el tipo.';
+    const [kind, type] = v('new-type').split(' ');
+    const work = { id: crypto.randomUUID(), published: true, model: v('new-model'), kind, ...(kind === 'equipment' ? { equipment_kind: type } : { supply_category: type, unit: v('new-unit') }), habitats: ['aquatic'], water_types: ['freshwater'] };
+    const d = { key: `product:${work.id}`, t: 'product', file: v('new-brand'), work };
+    return errorsIn(check(d, work, ctx), ['model']) || d;
+  });
+  $('new-type').onchange = (e) => { $('new-unit-row').hidden = !e.target.value.startsWith('supply'); };
+}
+function copyProduct(card) {
+  form('Duplicar producto', `<p>Se copian la marca, el tipo y las fuentes de «${esc(nameOf(card))}». Los números quedan vacíos para que pongas los del nuevo modelo.</p><label>Modelo<input id="new-model" autocomplete="off" value="${esc(workOf(card).model)}"></label>`, (v) => {
+    const work = { ...similar(workOf(card), crypto.randomUUID()), model: v('new-model') };
+    const d = { key: `product:${work.id}`, t: 'product', file: card.file, work };
+    return errorsIn(check(d, work, ctx), ['model']) || d;
+  });
+  $('new-model').select();
+}
+
+function newBrand() {
+  form('Marca nueva', '<label>Nombre<input id="new-name" autocomplete="off"></label><label>Página web<input id="new-web" inputmode="url" placeholder="https://"></label>', (v) => {
+    const base = slug(v('new-name')) || 'marca';
+    let id = base;
+    for (let i = 2; byKey.has(`brand:${id}`); i++) id = `${base}_${i}`;
+    const d = { key: `brand:${id}`, t: 'brand', file: brandFile(id), work: { id, name: v('new-name'), website: v('new-web') || undefined, lines: [] } };
+    return check(d, d.work, ctx).map((e) => e.msg).join(' ') || d;
+  });
+}
+/// Products carry the name of their line, so they change with it.
+function renameLine(i, name) {
+  const was = workOf(cur).lines[i];
+  if (name && name !== was) {
+    if (workOf(cur).lines.some((l, j) => j !== i && searchKey(l) === searchKey(name))) say('Esa línea ya existe', `${nameOf(cur)} ya tiene una línea con ese nombre.`);
+    else {
+      for (const p of productsOf(cur)) if (searchKey(workOf(p).line ?? '') === searchKey(was)) edit(p, (w) => { w.line = name; });
+      edit(cur, (w) => { w.lines[i] = name; });
+    }
+  }
+  pane(true);
+  drawList();
+}
+
+function newSource(of, then) {
+  form('Fuente nueva', `${of ? '' : '<label>Para<select id="s-of"><option value="species">Especies</option><option value="product">Productos</option></select></label>'}<label>Título<input id="s-title"></label><label>Enlace<input id="s-url" inputmode="url" placeholder="https://"></label><label>Autor o empresa<input id="s-author"></label><label>Tipo<select id="s-type">${options(TYPES[of ?? 'species'])}</select></label><label>Licencia<input id="s-license" value="All rights reserved; values cited with attribution, no text copied"></label>`, (v) => {
+    const kind = of ?? v('s-of');
+    const base = slug(v('s-title')).slice(0, 48) || 'fuente';
+    let id = base;
+    for (let i = 2; byKey.has(`source:${kind}:${id}`); i++) id = `${base}_${i}`;
+    const work = prune({ id, type: v('s-type'), title: v('s-title'), author: v('s-author'), url: v('s-url'), license: v('s-license'), accessed_at: today() });
+    return check({ t: 'source' }, work, ctx).map((e) => e.msg).join(' ') || { key: `source:${kind}:${id}`, t: 'source', of: kind, file: sourcesFile(kind), work };
+  }, then);
+  if (!of) $('s-of').onchange = (e) => { $('s-type').innerHTML = options(TYPES[e.target.value]); };
+}
+
+const LOSES = {
+  species: 'Quien ya la tenga en un santuario verá «Especie no disponible en el catálogo» en lugar de su nombre, y dejará de recibir las alertas de esa especie.',
+  product: 'Quien ya lo tenga registrado conserva sus datos, pero pierde el enlace a la ficha.',
+};
+function askRemove(card) {
+  if (inUse(card)) { say('Todavía no se puede eliminar', inUse(card)); return; }
+  dialog(`<h3>¿Eliminar ${esc(nameOf(card))}?</h3><p>Se quitará del catálogo cuando publiques.${workOf(card).published ? ` ${LOSES[card.t] ?? ''}` : ''}</p>${drafts.has(card.key) ? '<p class="gap">También se pierden los cambios que hiciste en esta ficha.</p>' : ''}<div class="end"><button data-do="close">Cancelar</button><button class="bad" data-do="yes">Eliminar</button></div>`, {
+    yes: async () => {
+      if (drafts.has(card.key)) await drop(card.key);
+      await save({ key: card.key, t: card.t, of: card.of, file: card.file, base: card.base, work: clone(card.base), gone: true });
+      close();
+      pane();
+      drawList();
+    },
+  });
+}
+$('add').onclick = () => ({ species: newSpecies, product: newProduct, brand: newBrand, source: newSource }[tab]());
+
 const brief = (v) => (Array.isArray(v) ? (v.some((x) => typeof x === 'object') ? `${v.length}` : v.map(value).join(', '))
   : v === true ? 'sí' : v === false ? 'no' : v === undefined || v === null || v === '' ? 'vacío' : typeof v === 'object' ? 'completo' : value(v));
 const pathName = (p) => p.filter((k) => typeof k !== 'number' && !['facts', 'ranges', 'traits', 'specs', 'names'].includes(k)).map(field).join(', ');
 function changesOf(d) {
-  if (!d.base) return ['<div><ins>Fuente nueva</ins></div>'];
+  if (d.gone) return ['<div><del>Se elimina</del></div>'];
+  if (!d.base) return ['<div><ins>Ficha nueva</ins></div>'];
   const card = byKey.get(d.key);
   return draftOps({ ...d, work: tidy(card, d.work, today()) }).filter((o) => !/^reviewed_/.test(o.path.at(-1))).map((o) => {
     const was = getAt(d.base, o.path);
@@ -507,7 +659,7 @@ function review(note = '') {
   let blocked = 0;
   const html = [...drafts.values()].map((d) => {
     const c = byKey.get(d.key);
-    const errs = [...new Set(problems(c).map((e) => `${pathName(e.path)}: ${e.msg}`))];
+    const errs = [...new Set(problems(c).map((e) => (pathName(e.path) ? `${pathName(e.path)}: ${e.msg}` : e.msg)))];
     if (d.clash) errs.push('Cambió también fuera del panel. Ábrela para elegir con qué versión quedarte.');
     if (errs.length) blocked++;
     return `<div class="ch"><div><b>${esc(nameOf(c))}</b><button class="link" data-do="open" data-key="${esc(d.key)}">Abrir</button></div>${changesOf(d).join('')}${errs.map((m) => `<p class="warn">${esc(m)}</p>`).join('')}</div>`;
@@ -542,12 +694,12 @@ async function publish() {
       }
       if (!drafts.size) { locked = false; say('Nada por publicar', 'Tus cambios ya estaban en el catálogo.'); return; }
     }
-    const list = [...drafts.values()].map((d) => ({ ...d, work: d.base ? tidy(byKey.get(d.key), d.work, today()) : d.work }));
+    const list = [...drafts.values()].map((d) => ({ ...d, work: d.gone ? d.work : tidy(byKey.get(d.key), d.work, today()) }));
     const { texts, clashes, dropped } = buildCommit(files, list);
     if (clashes.length) throw new Error('Una ficha cambió fuera del panel. Recarga la página.');
     const entries = [...texts].map(([path, text]) => (text === null ? { path } : { path, text }));
     for (const d of list) {
-      if (d.t === 'source') continue;
+      if (d.gone) continue;
       for (const p of d.work.photos ?? []) {
         const path = mediaDir(d.t) + p.file;
         if (tree.has(path)) continue;
@@ -596,7 +748,7 @@ const issueText = (line) => {
   const file = `catalog/${m[1] ?? ''}${m[2]}`;
   const i = /^products\[(\d+)\]/.exec(m[3] ?? '');
   const inFile = cards.filter((c) => c.file === file);
-  const c = i ? inFile[0] && loadCards(new Map([[file, files.get(file)]])).cards[Number(i[1])] : inFile[0];
+  const c = i ? files.has(file) && loadCards(new Map([[file, files.get(file)]])).cards.filter((x) => x.t === 'product')[Number(i[1])] : inFile[0];
   return `${c && c.t !== 'source' ? nameOf(byKey.get(c.key) ?? c) : m[2]}: ${m[3] ?? ''} ${m[4]}`;
 };
 async function outcome(r, pending) {

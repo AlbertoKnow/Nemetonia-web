@@ -7,6 +7,7 @@ export const FIELD = {
   salinity: 'Salinidad (ppt)', ammonia: 'Amoniaco (mg/L)', nitrite: 'Nitrito (mg/L)', nitrate: 'Nitrato (mg/L)', phosphate: 'Fosfato (mg/L)', calcium: 'Calcio (mg/L)', magnesium: 'Magnesio (mg/L)',
   min: 'Mínimo', max: 'Máximo', ideal_min: 'Ideal desde', ideal_max: 'Ideal hasta', rationale: 'Cómo se eligió', value: 'Valor', note: 'Nota',
   names: 'Nombres', es: 'Español', en: 'Inglés', common: 'Nombre común', other: 'Otros nombres, separados por coma', description: 'Descripción', scientific_name: 'Nombre científico',
+  name: 'Nombre', website: 'Página web', lines: 'Líneas', kind: 'Qué es', equipment_kind: 'Tipo', supply_category: 'Tipo', unit: 'Unidad',
   published: 'Visible en la app', photos: 'Fotos', habitats: 'Hábitat', water_types: 'Tipo de agua', taxon_group: 'Grupo',
   model: 'Modelo', line: 'Línea', aliases: 'También se busca como, separado por coma', discontinued: 'Descontinuado', package_sizes: 'Tamaños del envase, separados por espacio', warnings: 'Advertencias',
   growth_form: 'Forma de crecimiento', placement: 'Ubicación', light: 'Luz', co2: 'CO₂', growth_rate: 'Crecimiento', lifespan_years: 'Vida (años)',
@@ -16,6 +17,9 @@ export const FIELD = {
 export const VALUE = {
   fish: 'Pez', invertebrate: 'Invertebrado', amphibian: 'Anfibio', reptile: 'Reptil', aquatic_plant: 'Planta acuática', terrestrial_plant: 'Planta terrestre', moss: 'Musgo',
   filter_canister: 'Filtro externo', filter_hang_on: 'Filtro de mochila', filter_internal: 'Filtro interno', filter_sponge: 'Filtro de esponja', heater: 'Calentador', heater_inline: 'Calentador en línea', uv_sterilizer: 'Esterilizador UV', co2: 'CO₂',
+  chiller: 'Enfriador', air_pump: 'Aireador', circulation_pump: 'Bomba de circulación', uvb_lamp: 'Lámpara UVB', heat_lamp: 'Foco de calor', heat_mat: 'Manta térmica', mister: 'Nebulizador', fogger: 'Humidificador', fan: 'Ventilador', light: 'Iluminación', thermostat: 'Termostato', timer: 'Temporizador',
+  live_food: 'Alimento vivo', spare_part: 'Repuesto', ml: 'Mililitros (ml)', g: 'Gramos (g)', units: 'Unidades', tests: 'Tests',
+  animal: 'Animal', plant: 'Planta',
   fertilizer: 'Fertilizante', food: 'Alimento', medication: 'Medicamento', substrate: 'Sustrato', test_kit: 'Test', water_conditioner: 'Acondicionador', other: 'Otro',
   easy: 'Fácil', moderate: 'Media', advanced: 'Avanzada', peaceful: 'Pacífico', semi_aggressive: 'Semiagresivo', aggressive: 'Agresivo',
   aquatic: 'Agua', terrestrial: 'Tierra', freshwater: 'Dulce', brackish: 'Salobre', saltwater: 'Salada',

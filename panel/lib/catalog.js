@@ -1,6 +1,6 @@
 // The catalog as cards: reads the YAML files, checks edits with the same
 // rules as catalog/tool, and turns drafts into file contents to commit.
-import { applyOps, applyToJs, clone, diff, getAt, prune, read, same } from './yaml-edit.js';
+import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js';
 
 export const REVIEWER = 'Alberto Know';
 export const FACTS = ['adult_size_cm', 'min_volume_l', 'care_level', 'temperament'];
@@ -15,8 +15,17 @@ export const PLANT_TRAITS = {
   growth_rate: ['slow', 'medium', 'fast'],
 };
 export const FREE_LICENCES = ['cc0', 'public_domain', 'cc_by_4.0', 'cc_by_3.0', 'cc_by_2.0', 'cc_by_sa_4.0', 'cc_by_sa_3.0', 'cc_by_sa_2.0'];
+export const KINDS = {
+  equipment: ['filter_canister', 'filter_hang_on', 'filter_internal', 'filter_sponge', 'heater', 'heater_inline', 'chiller', 'co2', 'air_pump', 'circulation_pump', 'uv_sterilizer', 'uvb_lamp', 'heat_lamp', 'heat_mat', 'mister', 'fogger', 'fan', 'light', 'thermostat', 'timer', 'other'],
+  supply: ['food', 'fertilizer', 'water_conditioner', 'test_kit', 'medication', 'substrate', 'live_food', 'spare_part', 'other'],
+};
+export const UNITS = ['ml', 'g', 'units', 'tests'];
+export const TAXA = { animal: ['fish', 'invertebrate', 'amphibian', 'reptile', 'other'], plant: ['aquatic_plant', 'terrestrial_plant', 'moss', 'other'] };
 export const DOSE_PURPOSES = ['standard', 'new_water', 'maintenance', 'startup', 'treatment'];
 
+const brandId = (file) => file.split('/').at(-1).replace(/\.yaml$/, '');
+export const brandKey = (file) => `brand:${brandId(file)}`;
+export const brandFile = (id) => `catalog/products/brands/${id}.yaml`;
 const SPECIES = /^catalog\/species\/[^/]+\.yaml$/;
 const BRAND = /^catalog\/products\/brands\/[^/]+\.yaml$/;
 const SOURCES = { 'catalog/sources.yaml': 'species', 'catalog/products/sources.yaml': 'product' };
@@ -39,8 +48,9 @@ export function loadCards(files) {
       cards.push({ key: `species:${base.id}`, t: 'species', file, base });
     } else if (BRAND.test(file)) {
       const brand = read(text);
+      cards.push({ key: brandKey(file), t: 'brand', file, base: { id: brandId(file), name: brand.name, website: brand.website, lines: brand.lines ?? [] } });
       for (const base of brand.products ?? []) {
-        cards.push({ key: `product:${base.id}`, t: 'product', file, base, brand: brand.name, lines: brand.lines ?? [] });
+        cards.push({ key: `product:${base.id}`, t: 'product', file, base });
       }
     } else if (file in SOURCES) {
       for (const base of read(text).sources ?? []) cards.push(sourceCard(SOURCES[file], base));
@@ -50,6 +60,14 @@ export function loadCards(files) {
 }
 export const sourceCard = (of, base) => ({ key: `source:${of}:${base.id}`, t: 'source', of, file: sourcesFile(of), base });
 export const sourceKey = (card, id) => `source:${card.t === 'species' ? 'species' : 'product'}:${id}`;
+
+// Same folding as searchKey in catalog/tool: what it calls a duplicate.
+const FOLD = new Map(Object.entries({ a: 'àáâãäåā', c: 'çćč', e: 'èéêëēė', i: 'ìíîïī', n: 'ñń', o: 'òóôõöøō', u: 'ùúûüū', y: 'ýÿ', s: 'šś', z: 'žźż', l: 'ł', ss: 'ß', ae: 'æ', oe: 'œ' })
+  .flatMap(([to, from]) => [...from].map((c) => [c, to])));
+export const searchKey = (s) => [...String(s).toLowerCase()].map((c) => FOLD.get(c) ?? c).join('').replace(/[\x00-\x2f\x3a-\x60\x7b-\x7f]/g, '');
+
+/// A file or id name out of [s].
+export const slug = (s) => String(s).normalize('NFD').toLowerCase().replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 
 /// Every source id a card cites.
 export function cited(work) {
@@ -73,7 +91,8 @@ const has = (v) => v !== undefined && v !== null && v !== '';
 
 /// Problems in [work] that would stop the build, as {path, msg}.
 /// [ctx]: {source(key) → data | undefined, nameTaken(name, key) → bool,
-/// medium(code) → water | air}.
+/// medium(code) → water | air, brand(card) → its brand's data | undefined,
+/// modelTaken(model, card) → bool, brandTaken(name, key) → bool}.
 export function check(card, work, ctx) {
   const out = [];
   const bad = (path, msg) => out.push({ path, msg });
@@ -83,6 +102,14 @@ export function check(card, work, ctx) {
     if (!has(w.title)) bad(['title'], 'Falta el título.');
     if (!has(w.license)) bad(['license'], 'Falta la licencia.');
     if (has(w.url) && !/^https?:\/\/[^\s/]+/.test(w.url)) bad(['url'], 'El enlace debe empezar con https://');
+    return out;
+  }
+
+  if (card.t === 'brand') {
+    if (!has(w.name?.trim())) bad(['name'], 'Falta el nombre.');
+    else if (ctx.brandTaken(w.name, card.key)) bad(['name'], 'Ya hay otra marca con ese nombre.');
+    if (has(w.website) && !/^https?:\/\/[^\s/]+/.test(w.website)) bad(['website'], 'El enlace debe empezar con https://');
+    if (new Set((w.lines ?? []).map(searchKey)).size < (w.lines ?? []).length) bad(['lines'], 'Una línea está repetida.');
     return out;
   }
 
@@ -152,7 +179,16 @@ export function check(card, work, ctx) {
     return out;
   }
 
+  const brand = ctx.brand(card);
   if (!has(w.model)) bad(['model'], 'Falta el nombre del modelo.');
+  else if (ctx.modelTaken(w.model, card)) bad(['model'], 'Esta marca ya tiene un producto con ese nombre.');
+  if (!brand) bad(['line'], 'Su marca ya no existe.');
+  else if (has(w.line) && !brand.lines?.some((l) => searchKey(l) === searchKey(w.line))) bad(['line'], `La línea "${w.line}" ya no está en la marca.`);
+  const type = w.kind === 'equipment' ? 'equipment_kind' : 'supply_category';
+  if (!has(w[type])) bad([type], 'Elige el tipo.');
+  if (w.kind === 'supply' && !has(w.unit)) bad(['unit'], 'Elige la unidad.');
+  if (w.unit === 'tests' && w.doses?.length) bad(['unit'], 'Un producto que se cuenta en tests no lleva dosis.');
+  if (w.package_sizes?.some((x) => !isNum(x) || x <= 0)) bad(['package_sizes'], 'Escribe solo números, separados por espacio.');
   const states = (path, list, fields, value) => {
     for (const s of list ?? []) {
       if (fields.some((f) => s[f] !== value[f])) {
@@ -204,7 +240,7 @@ export function tidy(card, work, today) {
     for (const f of FACTS) if (!has(w[f]) && w.facts) delete w.facts[f];
     for (const [k, t] of Object.entries(w.traits ?? {})) if (!has(t.value)) delete w.traits[k];
     for (const [k, r] of Object.entries(w.ranges ?? {})) {
-      if (!same(prune(r), prune(card.base.ranges?.[k]))) Object.assign(r, { reviewed_by: REVIEWER, reviewed_at: today });
+      if (!same(prune(r), prune(card.base?.ranges?.[k]))) Object.assign(r, { reviewed_by: REVIEWER, reviewed_at: today });
     }
   }
   if (card.t === 'product') {
@@ -215,7 +251,20 @@ export function tidy(card, work, today) {
   return w;
 }
 
-/// Edits a draft made, on the card's data. A new source has no base.
+/// A product like [work]: same brand, kind and sources, but no values. What
+/// a source says about one model isn't true of the next one.
+export function similar(work, id) {
+  const keep = ['line', 'model', 'kind', 'equipment_kind', 'supply_category', 'unit', 'habitats', 'water_types'];
+  const w = { id, published: true };
+  for (const k of keep) if (has(work[k])) w[k] = clone(work[k]);
+  const blank = (sources) => (sources ?? []).map(({ source }) => ({ source }));
+  for (const [f, s] of Object.entries(work.specs ?? {})) (w.specs ??= {})[f] = { sources: blank(s.sources) };
+  if (work.dimensions) w.dimensions = { sources: blank(work.dimensions.sources) };
+  return w;
+}
+
+/// Edits a draft made, on the card's data. A new card has no base; a draft
+/// with `gone` deletes the card.
 export const draftOps = (d) => (d.base ? diff(d.base, d.work) : [{ op: 'set', path: [], value: d.work }]);
 
 /// Paths of [ops] whose value in [now] is neither what the draft started
@@ -235,61 +284,77 @@ function conflicts(d, now, ops) {
 export function rebase(d, now) {
   if (!d.base) return now ? null : d;
   if (!now) return null;
+  if (d.gone) return same(prune(d.base), prune(now)) ? { ...d, base: now, work: clone(now) } : null;
   const ops = draftOps(d);
   if (conflicts(d, now, ops).length) return null;
   return { ...d, base: now, work: ops.reduce(applyToJs, clone(now)) };
 }
 
-/// The commit for [drafts] ({key, t, file, base, work}) over [files].
+/// The commit for [drafts] ({key, t, file, base, work, gone?}) over [files].
 /// Returns {texts: Map path → text | null (deleted), dropped: photo paths,
 /// clashes: [key]}.
 export function buildCommit(files, drafts) {
   const texts = new Map();
+  const exists = (f) => (texts.has(f) ? texts.get(f) !== null : files.has(f));
   const text = (f) => {
-    const t = texts.get(f) ?? files.get(f);
-    if (typeof t !== 'string') throw new Error(`No existe ${f}`);
-    return t;
+    if (!exists(f)) throw new Error(`No existe ${f}`);
+    return texts.get(f) ?? files.get(f);
+  };
+  const varieties = (name, op) => {
+    const v = 'catalog/varieties.yaml';
+    if (exists(v) && read(text(v)).varieties?.[name]) texts.set(v, applyOps(text(v), [{ ...op, path: ['varieties', name] }]));
   };
   const clashes = [];
   const byKey = new Map(loadCards(files).cards.map((c) => [c.key, c]));
   const before = new Set();
   const after = new Set();
+  // A brand is there before its products, and goes after them.
+  const rank = (d) => (d.t === 'brand' ? (d.gone ? 3 : 0) : d.gone ? 1 : 2);
 
-  for (const d of drafts) {
+  for (const d of [...drafts].sort((a, b) => rank(a) - rank(b))) {
     const card = byKey.get(d.key);
+    const list = d.t === 'product' ? 'products' : 'sources';
     if (!d.base) {
+      const work = prune(d.work);
       if (card) clashes.push(d.key);
-      else texts.set(d.file, applyOps(text(d.file), [{ op: 'append', path: ['sources'], value: prune(d.work) }]));
+      else if (d.t === 'species' || d.t === 'brand') {
+        const file = d.t === 'species' ? speciesFile(work.scientific_name) : d.file;
+        if (exists(file)) clashes.push(d.key);
+        else texts.set(file, write(d.t === 'species' ? work : { name: work.name, website: work.website, lines: work.lines ?? [], products: [] }));
+      } else texts.set(d.file, applyOps(text(d.file), [{ op: 'append', path: [list], value: work }]));
       continue;
     }
     const ops = draftOps(d);
-    if (!ops.length) continue;
-    if (!card || conflicts(d, card.base, ops).length) {
+    if (!d.gone && !ops.length) continue;
+    if (!card || (d.gone ? !same(prune(d.base), prune(card.base)) : conflicts(d, card.base, ops).length)) {
       clashes.push(d.key);
       continue;
     }
     for (const p of d.base.photos ?? []) before.add(mediaDir(d.t) + p.file);
     let at = [];
-    if (d.t !== 'species') {
-      const list = d.t === 'product' ? 'products' : 'sources';
-      at = [list, read(text(card.file))[list].findIndex((x) => x.id === d.base.id)];
+    if (d.t === 'product' || d.t === 'source') at = [list, read(text(card.file))[list].findIndex((x) => x.id === d.base.id)];
+    if (d.gone) {
+      if (at.length) texts.set(card.file, applyOps(text(card.file), [{ op: 'delete', path: at }]));
+      else if (d.t === 'brand' && read(text(card.file)).products?.length) clashes.push(d.key);
+      else texts.set(card.file, null);
+      if (d.t === 'species') varieties(card.base.scientific_name, { op: 'delete' });
+      continue;
     }
     const next = applyOps(text(card.file), ops.map((o) => ({ ...o, path: [...at, ...o.path] })));
     const renamed = ops.find((o) => o.path[0] === 'scientific_name');
     if (d.t === 'species' && renamed) {
       const target = speciesFile(renamed.value);
       if (target !== card.file) {
-        if (files.has(target) || texts.has(target)) { clashes.push(d.key); continue; }
+        if (exists(target)) { clashes.push(d.key); continue; }
         texts.set(card.file, null);
       }
       texts.set(target, next);
-      const v = 'catalog/varieties.yaml';
-      if (files.has(v) && read(text(v)).varieties?.[card.base.scientific_name]) {
-        texts.set(v, applyOps(text(v), [{ op: 'rename', path: ['varieties', card.base.scientific_name], value: renamed.value }]));
-      }
+      varieties(card.base.scientific_name, { op: 'rename', value: renamed.value });
     } else texts.set(card.file, next);
   }
 
-  for (const d of drafts) if (d.t !== 'source') for (const p of d.work.photos ?? []) after.add(mediaDir(d.t) + p.file);
+  for (const d of drafts) {
+    if (!d.gone && (d.t === 'species' || d.t === 'product')) for (const p of d.work.photos ?? []) after.add(mediaDir(d.t) + p.file);
+  }
   return { texts, clashes, dropped: [...before].filter((p) => !after.has(p)) };
 }
