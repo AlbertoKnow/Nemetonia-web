@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel del catálogo · Nemetonia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <h1>Catálogo Nemetonia</h1>
+  <div><button class="link" id="logout">Cerrar sesión</button><button class="main" id="review">Sin cambios</button></div>
+</header>
+<main id="login" class="login" hidden></main>
+<main class="wrap" id="wrap" hidden>
+  <div class="side">
+    <div class="find">
+      <div class="tabs" id="tabs"><button data-t="species">Especies</button><button data-t="product">Productos</button><button data-t="source">Fuentes</button></div>
+      <input id="q" type="search" placeholder="Buscar" aria-label="Buscar" autocomplete="off">
+      <select id="f" aria-label="Filtrar"></select>
+      <span class="muted" id="n" role="status"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="pane" id="pane"></div>
+</main>
+<dialog id="dlg" aria-label="Panel del catálogo"></dialog>
+<noscript>El panel necesita JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
