@@ -20,6 +20,7 @@
       .then(function () { clearTimeout(timer); reveal(els); });
   }
   fill('app/version.json', 'data-app-version', function (j) { return j.version; });
+  fill('products/products.json', 'data-product-count', function (j) { return j.product_count; });
   fill('catalog/catalog.json', 'data-species-count', function (j) { return j.species_count; });
 })();
 
