@@ -19,7 +19,15 @@
       .catch(function () {})
       .then(function () { clearTimeout(timer); reveal(els); });
   }
-  fill('app/version.json', 'data-app-version', function (j) { return j.version; });
+  fill('app/version.json', 'data-app-version', function (j) {
+    // The button downloads the file itself; without this it opens the releases page.
+    if (/^\d+\.\d+\.\d+$/.test(j.version)) {
+      document.querySelectorAll('a[data-apk]').forEach(function (a) {
+        a.href = 'https://github.com/AlbertoKnow/Nemetonia-web/releases/download/v' + j.version + '/nemetonia-' + j.version + '.apk';
+      });
+    }
+    return j.version;
+  });
   fill('products/products.json', 'data-product-count', function (j) { return j.product_count; });
   fill('catalog/catalog.json', 'data-species-count', function (j) { return j.species_count; });
 })();
