@@ -1,9 +1,9 @@
 // The page: sign-in, list, card editor, review and publication.
-import { DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js';
-import { clone, getAt, prune, same } from './lib/yaml-edit.js';
-import { GitHub } from './lib/github.js';
-import * as store from './lib/store.js';
-import { field, value } from './lib/labels.js';
+import { DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=30992ae211c4';
+import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=30992ae211c4';
+import { GitHub } from './lib/github.js?v=30992ae211c4';
+import * as store from './lib/store.js?v=30992ae211c4';
+import { field, value } from './lib/labels.js?v=30992ae211c4';
 
 const REPO = 'AlbertoKnow/Nemetonia';
 const BRANCH = 'panel/publish';

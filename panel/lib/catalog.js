@@ -1,6 +1,6 @@
 // The catalog as cards: reads the YAML files, checks edits with the same
 // rules as catalog/tool, and turns drafts into file contents to commit.
-import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js';
+import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=30992ae211c4';
 
 export const REVIEWER = 'Alberto Know';
 export const FACTS = ['adult_size_cm', 'min_volume_l', 'care_level', 'temperament'];
