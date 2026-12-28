@@ -18,7 +18,7 @@
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Inter:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body class="home">
@@ -58,7 +58,7 @@
           <div class="s-label">Próximos 7 días</div>
           <div class="task"><div><div class="task-name">Fertilización</div><div class="task-where">Paludario</div></div><div class="task-due">vence mañana</div></div>
         </div>
-        <div class="tabbar"><span class="on"><i></i>Hoy</span><span><i></i>Santuarios</span><span><i></i>Insumos</span><span><i></i>Especies</span></div>
+        <div class="tabbar"><span class="on"><i></i>Hoy</span><span><i></i>Santuarios</span><span><i></i>Inventario</span><span><i></i>Especies</span><span><i></i>Productos</span></div>
       </div>
     </div>
   </div>
@@ -85,7 +85,7 @@
     <p class="section-intro">Los rangos de cada especie salen de fichas de cuidado y guías publicadas, y la app te muestra de dónde viene cada valor. Cuando las fuentes no coinciden, lo ves.</p>
     <div class="facts">
       <div><b class="live" data-species-count>166</b>especies</div>
-      <div><b>244</b>fuentes citadas</div>
+      <div><b>283</b>fuentes citadas</div>
       <div><b>13</b>parámetros</div>
     </div>
   </div>
@@ -112,9 +112,13 @@
     <div><h3>Alertas por especie</h3><p>Cuando anotas una medición, la app la compara con los rangos de cada habitante y te dice a quién afecta.</p></div>
     <div><h3>¿Pueden vivir juntas?</h3><p>Elige especies de acuario de agua dulce y mira qué riesgos describen las fuentes. Avisa, pero la decisión es tuya.</p></div>
     <div><h3>Guía para tu primer acuario</h3><p>Siete pasos para un acuario de agua dulce, desde elegir el lugar hasta los primeros peces.</p></div>
-    <div><h3>Recordatorios de mantenimiento</h3><p>Cambios de agua, filtro, poda, nebulización o alimentación. La pantalla Hoy junta lo que toca.</p></div>
-    <div><h3>Historial de mediciones</h3><p>Todas tus lecturas por santuario, para ver cómo cambia el agua o el clima con el tiempo.</p></div>
-    <div><h3>Inventario de insumos</h3><p>Alimento, acondicionador, fertilizante y más, con aviso cuando queda poco.</p></div>
+    <div><h3>Recordatorios de mantenimiento</h3><p>Cambios de agua, filtro, poda, nebulización o alimentación. Si viajas, comparte la lista de cuidados con quien se quede a cargo.</p></div>
+    <div><h3>Historial y tendencias</h3><p>Tus lecturas en un gráfico, con los cambios de agua marcados y un aviso si un parámetro va camino a salirse de su rango.</p></div>
+    <div><h3>Catálogo de productos</h3><p><span data-product-count>709</span> productos de marcas conocidas. Elige el tuyo y se llenan sus datos, con la dosis de la etiqueta cuando la tenemos.</p></div>
+    <div><h3>Inventario</h3><p>Insumos con aviso cuando queda poco, equipos con su mantenimiento y una lista de compras.</p></div>
+    <div><h3>Salud</h3><p>Anota enfermedades y tratamientos, con su tarea diaria, y registra las bajas con su causa.</p></div>
+    <div><h3>Bitácora con fotos</h3><p>Guarda fotos con fecha y nota para ver cómo cambia tu santuario, y crea una tarjeta para compartirlo.</p></div>
+    <div><h3>Gastos</h3><p>Lo que gastas en cada santuario, por mes, por año y por categoría, en tu moneda.</p></div>
     <div><h3>Funciona sin conexión</h3><p>Todo se guarda en tu celular. No necesitas cuenta ni internet para usarla.</p></div>
     <div><h3>Respaldo en tu Google Drive</h3><p>Si quieres, guarda una copia en tu propio Drive y recupérala en otro celular.</p></div>
   </div>
@@ -124,12 +128,15 @@
   <h2 id="h-shots">Así se ve</h2>
   <p class="section-intro">Capturas de la app en un celular Android.</p>
   <ul class="shots" tabindex="0" aria-label="Capturas de pantalla, desliza para ver más">
-    <li><figure><img src="img/screens/es/01-today.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="Pantalla Hoy: alertas de parámetros y tareas de mantenimiento pendientes."><figcaption><b>Hoy</b><span>Alertas y tareas del día en una sola pantalla.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/02-sanctuary.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="Detalle de un santuario con su alerta y las últimas mediciones de cada parámetro."><figcaption><b>Tu santuario</b><span>Su alerta y la última lectura de cada parámetro.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/03-measurement.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="Formulario para anotar una medición, con el rango que necesitan tus animales bajo cada campo."><figcaption><b>Anotar una medición</b><span>Cada campo te muestra el rango de tus animales.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/04-history.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="Gráfico del historial de un parámetro."><figcaption><b>Historial</b><span>Cómo cambia el agua o el clima con el tiempo.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/05-species.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="Ficha de una especie con sus rangos y las fuentes citadas."><figcaption><b>Fichas de especies</b><span>Rangos con la fuente de cada valor.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/06-supplies.webp" width="1080" height="2400" loading="lazy" decoding="async" alt="Inventario de insumos con aviso de stock bajo."><figcaption><b>Insumos</b><span>Aviso cuando algo se está acabando.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/01-today.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Pantalla Hoy: alertas de parámetros y tareas de mantenimiento pendientes."><figcaption><b>Hoy</b><span>Alertas y tareas del día en una sola pantalla.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/02-sanctuary.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Detalle de un santuario con su alerta y las últimas mediciones de cada parámetro."><figcaption><b>Tu santuario</b><span>Su alerta y la última lectura de cada parámetro.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/03-measurement.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Formulario para anotar una medición, con el rango que necesitan tus animales bajo cada campo."><figcaption><b>Anotar una medición</b><span>Cada campo te muestra el rango de tus animales.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/04-history.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Gráfico del historial de un parámetro."><figcaption><b>Historial</b><span>Cómo cambia el agua o el clima con el tiempo.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/05-species.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Ficha de una especie con sus rangos y las fuentes citadas."><figcaption><b>Fichas de especies</b><span>Rangos con la fuente de cada valor.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/06-supplies.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Inventario de insumos con aviso de stock bajo."><figcaption><b>Insumos</b><span>Aviso cuando algo se está acabando.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/07-compat.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="¿Pueden vivir juntas? con escalares y neones: no recomendado, con sus fuentes."><figcaption><b>¿Pueden vivir juntas?</b><span>Los riesgos entre especies, con su fuente.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/08-products.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Pestaña Productos con el catálogo de marcas y sus filtros."><figcaption><b>Productos</b><span>Busca por marca o por tipo.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/09-guide.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Guía de siete pasos para empezar un acuario, con los primeros hechos."><figcaption><b>Guía para empezar</b><span>Siete pasos hasta los primeros peces.</span></figcaption></figure></li>
   </ul>
 </section>
 
@@ -180,6 +187,6 @@
   <p><a href="privacidad.html">Política de privacidad</a></p>
 </div></footer>
 
-<script src="site.js?v=4" defer></script>
+<script src="site.js?v=5" defer></script>
 </body>
 </html>
