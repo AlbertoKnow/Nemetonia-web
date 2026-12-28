@@ -1,7 +1,7 @@
 // Edits YAML by splicing text, so comments, quotes and layout of everything
 // that didn't change stay byte for byte. Each result is parsed again and
 // compared with what was intended.
-import { parseDocument, isMap, isSeq, isScalar } from '../vendor/yaml.js?v=30992ae211c4';
+import { parseDocument, isMap, isSeq, isScalar } from '../vendor/yaml.js?v=b56cdd00fc02';
 
 export const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

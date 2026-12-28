@@ -1,9 +1,9 @@
 // The page: sign-in, list, card editor, review and publication.
-import { DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=30992ae211c4';
-import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=30992ae211c4';
-import { GitHub } from './lib/github.js?v=30992ae211c4';
-import * as store from './lib/store.js?v=30992ae211c4';
-import { field, value } from './lib/labels.js?v=30992ae211c4';
+import { ANIMAL_TRAITS, DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, MULTI_TRAITS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=b56cdd00fc02';
+import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=b56cdd00fc02';
+import { GitHub } from './lib/github.js?v=b56cdd00fc02';
+import * as store from './lib/store.js?v=b56cdd00fc02';
+import { field, value } from './lib/labels.js?v=b56cdd00fc02';
 
 const REPO = 'AlbertoKnow/Nemetonia';
 const BRANCH = 'panel/publish';
@@ -326,7 +326,7 @@ function speciesHtml(w) {
   return `<section><h3>Nombres y descripción</h3>${input(['scientific_name'])}${warnAt(['scientific_name'])}<div class="two gap">${['es', 'en'].map((l) => `<div class="stack"><h4>${field(l)}</h4>${input(['names', l, 'common'])}${warnAt(['names', l, 'common'])}${input(['names', l, 'other'], { kind: 'csv' })}${input(['names', l, 'description'], { long: true, hint: 'Aún no tiene descripción' })}</div>`).join('')}</div></section>
   <section><h3>Clasificación</h3><div class="stack">${input(['taxon_group'], { options: TAXA[w.kind] ?? TAXA.animal })}${warnAt(['taxon_group'])}${checks(['habitats'], ['aquatic', 'terrestrial'])}${warnAt(['habitats'])}${checks(['water_types'], ['freshwater', 'brackish', 'saltwater'])}</div></section>
   <section><h3>Datos y sus fuentes</h3>${facts.map((f) => `<div class="val">${input([f], NUMERIC.has(f) ? { kind: 'num' } : { options: lists[f] })}${warnAt([f])}${sources(['facts', f, 'sources'], ['value'], 'text')}</div>`).join('')}
-  ${(plant ? Object.keys(PLANT_TRAITS) : ['lifespan_years']).map((t) => `<div class="val">${t === 'placement' ? checks(['traits', t, 'value'], PLANT_TRAITS[t], true) : input(['traits', t, 'value'], { label: field(t), options: PLANT_TRAITS[t] })}${warnAt(['traits', t])}${sources(['traits', t, 'sources'], ['value'], 'text')}</div>`).join('')}</section>
+  ${Object.entries(plant ? PLANT_TRAITS : ANIMAL_TRAITS).filter(([t]) => t !== 'invertebrate_type' || w.taxon_group === 'invertebrate').map(([t, options]) => `<div class="val">${MULTI_TRAITS.has(t) ? checks(['traits', t, 'value'], options, true) : input(['traits', t, 'value'], { label: field(t), options })}${warnAt(['traits', t])}${sources(['traits', t, 'sources'], ['value'], 'text')}</div>`).join('')}</section>
   <section><h3>Rangos y sus fuentes</h3>${Object.keys(w.ranges ?? {}).map((k) => `<div class="val"><header><h4>${field(k)}</h4><button class="link" data-drop="${P(['ranges', k])}">Quitar rango</button></header><div class="four">${['min', 'max', 'ideal_min', 'ideal_max'].map((x) => input(['ranges', k, x], { kind: 'num' })).join('')}</div>${input(['ranges', k, 'rationale'], { label: 'Cómo se eligió (se lee en la app)' })}${warnAt(['ranges', k])}${sources(['ranges', k, 'sources'], ['min', 'max'])}</div>`).join('')}
   ${free.length ? `<label>Agregar un rango<select id="add-range"><option value="">Elige cuál</option>${free.map((p) => `<option value="${p.code}">${field(p.code)}</option>`).join('')}</select></label>` : ''}</section>`;
 }

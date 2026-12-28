@@ -11,6 +11,7 @@ export const FIELD = {
   published: 'Visible en la app', photos: 'Fotos', habitats: 'Hábitat', water_types: 'Tipo de agua', taxon_group: 'Grupo',
   model: 'Modelo', line: 'Línea', aliases: 'También se busca como, separado por coma', discontinued: 'Descontinuado', package_sizes: 'Tamaños del envase, separados por espacio', warnings: 'Advertencias',
   growth_form: 'Forma de crecimiento', placement: 'Ubicación', light: 'Luz', co2: 'CO₂', growth_rate: 'Crecimiento', lifespan_years: 'Vida (años)',
+  social: 'Cómo se mantiene', group_min: 'Grupo mínimo', aggression: 'Agresividad hacia', eats: 'Come', nips_fins: 'Muerde aletas', long_fins: 'Aletas largas', invertebrate_type: 'Tipo de invertebrado',
   doses: 'Dosis', purpose: 'Para qué', amount: 'Cantidad', per_volume_l: 'Por cada (L)', interval_days: 'Repetir cada (días)', treatment_days: 'Duración (días)',
   title: 'Título', author: 'Autor', url: 'Enlace', license: 'Licencia', type: 'Tipo', sources: 'Fuentes', source: 'Fuente', specs: 'Datos', facts: 'Datos', ranges: 'Rangos', traits: 'Rasgos',
 };
@@ -26,6 +27,8 @@ export const VALUE = {
   stem: 'Tallo', rhizome: 'Rizoma', rosette: 'Roseta', bulb: 'Bulbo', floating: 'Flotante', carpet: 'Tapizante', epiphyte: 'Epífita',
   foreground: 'Delante', midground: 'Medio', background: 'Fondo', surface: 'Superficie', low: 'Baja', medium: 'Media', high: 'Alta',
   not_needed: 'No necesita', recommended: 'Recomendado', required: 'Necesario', slow: 'Lento', fast: 'Rápido',
+  group: 'En grupo', pair: 'En pareja', harem: 'En harén', solitary: 'Solo', none: 'Ninguno', conspecifics: 'Los de su especie', other_species: 'Otras especies',
+  small_fish: 'Peces pequeños', shrimp: 'Gambas', small_shrimp: 'Gambas enanas', shrimp_young: 'Crías de gamba', snails: 'Caracoles', snail: 'Caracol', crayfish: 'Cangrejo de río', yes: 'Sí', no: 'No',
   standard: 'Normal', new_water: 'Agua nueva', maintenance: 'Mantenimiento', startup: 'Inicio', treatment: 'Tratamiento',
   toxic_to_invertebrates: 'Tóxico para invertebrados', harms_plants: 'Daña plantas', remove_carbon: 'Retirar el carbón', turn_off_uv: 'Apagar el UV', increase_aeration: 'Más aireación', scaleless_fish_caution: 'Cuidado con peces sin escamas',
   website: 'Página web', book: 'Libro', paper: 'Artículo', database: 'Base de datos', manual: 'Manual', label: 'Etiqueta o caja', datasheet: 'Ficha técnica',

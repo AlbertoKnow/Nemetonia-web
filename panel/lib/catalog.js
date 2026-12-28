@@ -1,6 +1,6 @@
 // The catalog as cards: reads the YAML files, checks edits with the same
 // rules as catalog/tool, and turns drafts into file contents to commit.
-import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=30992ae211c4';
+import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=b56cdd00fc02';
 
 export const REVIEWER = 'Alberto Know';
 export const FACTS = ['adult_size_cm', 'min_volume_l', 'care_level', 'temperament'];
@@ -14,6 +14,18 @@ export const PLANT_TRAITS = {
   co2: ['not_needed', 'recommended', 'required'],
   growth_rate: ['slow', 'medium', 'fast'],
 };
+// How an animal lives with others (1.6), same lists as catalog/tool.
+export const ANIMAL_TRAITS = {
+  lifespan_years: null,
+  social: ['group', 'pair', 'harem', 'solitary'],
+  group_min: null,
+  aggression: ['none', 'conspecifics', 'other_species'],
+  eats: ['none', 'small_fish', 'shrimp', 'small_shrimp', 'shrimp_young', 'snails'],
+  nips_fins: ['yes', 'no'],
+  long_fins: ['yes', 'no'],
+  invertebrate_type: ['shrimp', 'snail', 'crayfish'],
+};
+export const MULTI_TRAITS = new Set(['placement', 'aggression', 'eats']);
 export const FREE_LICENCES = ['cc0', 'public_domain', 'cc_by_4.0', 'cc_by_3.0', 'cc_by_2.0', 'cc_by_sa_4.0', 'cc_by_sa_3.0', 'cc_by_sa_2.0'];
 export const KINDS = {
   equipment: ['filter_canister', 'filter_hang_on', 'filter_internal', 'filter_sponge', 'heater', 'heater_inline', 'chiller', 'co2', 'air_pump', 'circulation_pump', 'uv_sterilizer', 'uvb_lamp', 'heat_lamp', 'heat_mat', 'mister', 'fogger', 'fan', 'light', 'thermostat', 'timer', 'other'],
@@ -174,6 +186,9 @@ export function check(card, work, ctx) {
       const path = ['traits', code];
       if (!has(t.value)) { bad(path, 'Falta el valor.'); continue; }
       if (code === 'lifespan_years' && !(Number(t.value) > 0)) bad(path, 'Escribe solo el número de años.');
+      if (code === 'group_min' && !(Number.isInteger(Number(t.value)) && Number(t.value) >= 2)) bad(path, 'Escribe un número entero desde 2.');
+      if (MULTI_TRAITS.has(code) && /(^|,)\s*none\s*(,|$)/.test(t.value) && t.value.includes(',')) bad(path, '"Ninguno" va solo, sin otras opciones.');
+      if (code === 'invertebrate_type' && w.taxon_group !== 'invertebrate') bad(path, 'Este dato es solo para invertebrados.');
       cites(path, t.sources);
     }
     return out;
