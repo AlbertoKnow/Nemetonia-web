@@ -8,17 +8,20 @@
 <meta name="theme-color" content="#232723" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://nemetonia.albertoknow.com/en.html">
-<link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/">
+<link rel="alternate" hreflang="es" href="https://nemetonia.albertoknow.com/">
 <link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/en.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nemetonia · Your sanctuary, in order">
 <meta property="og:description" content="Free app for aquariums, terrariums, vivariums and paludariums. Measurements, species-based alerts and maintenance reminders.">
 <meta property="og:url" content="https://nemetonia.albertoknow.com/en.html">
-<meta property="og:image" content="https://nemetonia.albertoknow.com/icon-512.png">
+<meta property="og:image" content="https://nemetonia.albertoknow.com/img/share-en.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nemetonia’s Today screen next to its name and motto">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Inter:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body class="home">
@@ -36,10 +39,10 @@
     <h1>Your sanctuary, in order</h1>
     <p class="lead">Log your measurements, get an alert when the water or climate doesn’t suit your species, and never forget a water change again.</p>
     <div class="cta">
-      <a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a>
+      <a class="btn" data-apk href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a>
       <a class="btn alt" href="#install">How to install</a>
     </div>
-    <p class="cta-note">Free and ad-free. <span class="live">Version <span data-app-version>1.6.0</span>.</span></p>
+    <p class="cta-note">Free and ad-free. Android 7 or later, about 75 MB. <span class="live">Version <span data-app-version>1.6.0</span>.</span></p>
     <ul class="habitat-words" aria-label="For">
       <li>Aquariums</li><li>Terrariums</li><li>Vivariums</li><li>Paludariums</li>
     </ul>
@@ -66,16 +69,40 @@
 </div>
 
 <main>
-<section class="section" aria-labelledby="h-habitats">
-  <h2 id="h-habitats">Water, land or both</h2>
-  <p class="section-intro">Each sanctuary tracks what its habitat needs. An aquarium tracks water chemistry; a terrarium, air temperature and humidity; a paludarium, both.</p>
-  <ul class="habitats">
-    <li><h3>Aquarium</h3><p>Fish, shrimp, snails and aquatic plants.</p><p class="measures">pH, GH, KH, ammonia, nitrite, nitrate, water temperature</p></li>
-    <li class="land"><h3>Terrarium</h3><p>Reptiles and plants from drier climates.</p><p class="measures">Air temperature, humidity</p></li>
-    <li class="land"><h3>Vivarium</h3><p>Frogs, geckos and high-humidity tropical plants.</p><p class="measures">Air temperature, humidity</p></li>
-    <li class="mixed"><h3>Paludarium</h3><p>Part water, part land, in the same tank.</p><p class="measures">Water and air together</p></li>
+<section class="section" id="screenshots" aria-labelledby="h-shots">
+  <h2 id="h-shots">See it in action</h2>
+  <ul class="shots" tabindex="0" aria-label="Screenshots, scroll to see more">
+    <li><figure><img src="img/screens/en/01-today.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Today screen: parameter alerts and pending maintenance tasks."><figcaption><b>Today</b><span>Alerts and the day's tasks on one screen.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/07-compat.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Can they live together? with angelfish and neon tetras: not recommended, with its sources."><figcaption><b>Can they live together?</b><span>Risks between species, with their source.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/09-guide.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Seven-step guide to start an aquarium, with the first steps done."><figcaption><b>Getting started guide</b><span>Seven steps to your first fish.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/05-species.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Species profile with its ranges and cited sources."><figcaption><b>Species profiles</b><span>Ranges with the source of every value.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/02-sanctuary.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Sanctuary detail with its alert and the latest reading of each parameter."><figcaption><b>Your sanctuary</b><span>Its alert and the latest reading of each parameter.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/03-measurement.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Form to log a measurement, showing the range your animals need under each field."><figcaption><b>Log a measurement</b><span>Each field shows the range for your animals.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/04-history.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="History chart of one parameter."><figcaption><b>History</b><span>How your water or climate changes over time.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/08-products.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Products tab with the brand catalog and its filters."><figcaption><b>Products</b><span>Search by brand or type.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/en/06-supplies.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Supplies inventory with a low-stock warning."><figcaption><b>Supplies</b><span>A heads-up when something is running low.</span></figcaption></figure></li>
   </ul>
-  <p class="legend"><span>Water</span><span class="land">Land</span></p>
+</section>
+
+<section class="section" aria-labelledby="h-features">
+  <h2 id="h-features">What it does for you</h2>
+  <div class="features">
+    <div><h3>Species-based alerts</h3><p>When you log a measurement, the app checks it against each inhabitant’s ranges and tells you who it affects.</p></div>
+    <div><h3>Can they live together?</h3><p>Pick freshwater aquarium species and see the risks sources describe. It warns you, but the choice is yours.</p></div>
+    <div><h3>A guide for your first aquarium</h3><p>Seven steps for a freshwater aquarium, from choosing the spot to the first fish.</p></div>
+    <div><h3>Product catalog</h3><p><span data-product-count>709</span> products from well-known brands. Pick yours and its details are filled in, with the label dose when we have it.</p></div>
+  </div>
+  <h3 class="also-title">Also</h3>
+  <ul class="also">
+    <li><b>Reminders</b><span>water changes, filter, pruning or feeding</span></li>
+    <li><b>History and trends</b><span>charts, and a heads-up before leaving the range</span></li>
+    <li><b>Inventory</b><span>supplies, equipment and a shopping list</span></li>
+    <li><b>Health</b><span>illnesses, treatments and losses</span></li>
+    <li><b>Journal</b><span>dated photos with notes</span></li>
+    <li><b>Expenses</b><span>by month, year and category</span></li>
+    <li><b>Offline</b><span>everything stays on your phone</span></li>
+    <li><b>Backup</b><span>to your own Google Drive, if you want</span></li>
+  </ul>
 </section>
 
 <div class="sources-band">
@@ -106,37 +133,14 @@
 </section>
 </div>
 
-<section class="section" aria-labelledby="h-features">
-  <h2 id="h-features">What it does for you</h2>
-  <div class="features">
-    <div><h3>Species-based alerts</h3><p>When you log a measurement, the app checks it against each inhabitant’s ranges and tells you who it affects.</p></div>
-    <div><h3>Can they live together?</h3><p>Pick freshwater aquarium species and see the risks sources describe. It warns you, but the choice is yours.</p></div>
-    <div><h3>A guide for your first aquarium</h3><p>Seven steps for a freshwater aquarium, from choosing the spot to the first fish.</p></div>
-    <div><h3>Maintenance reminders</h3><p>Water changes, filter cleaning, pruning, misting or feeding. Going away? Share the care list with whoever is looking after things.</p></div>
-    <div><h3>History and trends</h3><p>Your readings on a chart, with water changes marked and a heads-up when a parameter is on its way out of range.</p></div>
-    <div><h3>Product catalog</h3><p><span data-product-count>709</span> products from well-known brands. Pick yours and its details are filled in, with the label dose when we have it.</p></div>
-    <div><h3>Inventory</h3><p>Supplies with a notice when you’re running low, equipment with its maintenance, and a shopping list.</p></div>
-    <div><h3>Health</h3><p>Log illnesses and treatments, with their daily task, and record losses with their cause.</p></div>
-    <div><h3>Photo journal</h3><p>Keep dated photos with notes to see how your sanctuary changes, and make a card to share it.</p></div>
-    <div><h3>Expenses</h3><p>What you spend on each sanctuary, by month, year and category, in your currency.</p></div>
-    <div><h3>Works offline</h3><p>Everything is stored on your phone. No account or internet needed.</p></div>
-    <div><h3>Backup to your Google Drive</h3><p>If you want, keep a copy in your own Drive and restore it on another phone.</p></div>
-  </div>
-</section>
-
-<section class="section" id="screenshots" aria-labelledby="h-shots">
-  <h2 id="h-shots">See it in action</h2>
-  <p class="section-intro">Screenshots of the app on an Android phone.</p>
-  <ul class="shots" tabindex="0" aria-label="Screenshots, scroll to see more">
-    <li><figure><img src="img/screens/en/01-today.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Today screen: parameter alerts and pending maintenance tasks."><figcaption><b>Today</b><span>Alerts and the day's tasks on one screen.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/02-sanctuary.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Sanctuary detail with its alert and the latest reading of each parameter."><figcaption><b>Your sanctuary</b><span>Its alert and the latest reading of each parameter.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/03-measurement.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Form to log a measurement, showing the range your animals need under each field."><figcaption><b>Log a measurement</b><span>Each field shows the range for your animals.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/04-history.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="History chart of one parameter."><figcaption><b>History</b><span>How your water or climate changes over time.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/05-species.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Species profile with its ranges and cited sources."><figcaption><b>Species profiles</b><span>Ranges with the source of every value.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/06-supplies.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Supplies inventory with a low-stock warning."><figcaption><b>Supplies</b><span>A heads-up when something is running low.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/07-compat.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Can they live together? with angelfish and neon tetras: not recommended, with its sources."><figcaption><b>Can they live together?</b><span>Risks between species, with their source.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/08-products.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Products tab with the brand catalog and its filters."><figcaption><b>Products</b><span>Search by brand or type.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/en/09-guide.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Seven-step guide to start an aquarium, with the first steps done."><figcaption><b>Getting started guide</b><span>Seven steps to your first fish.</span></figcaption></figure></li>
+<section class="section" aria-labelledby="h-habitats">
+  <h2 id="h-habitats">Water, land or both</h2>
+  <p class="section-intro">Each sanctuary tracks what its habitat needs.</p>
+  <ul class="habitats">
+    <li><h3>Aquarium</h3><p>Water chemistry and temperature.</p></li>
+    <li class="land"><h3>Terrarium</h3><p>Air temperature and humidity, in a dry setting.</p></li>
+    <li class="land"><h3>Vivarium</h3><p>Air temperature and high humidity.</p></li>
+    <li class="mixed"><h3>Paludarium</h3><p>Water and land: it tracks both.</p></li>
   </ul>
 </section>
 
@@ -154,20 +158,51 @@
 </section>
 </div>
 
+<!-- News: update with every release. -->
+<section class="section news" id="news" aria-labelledby="h-news">
+  <div>
+    <h2 id="h-news">What’s new in 1.6</h2>
+    <p class="section-intro">December 28, 2026</p>
+  </div>
+  <div>
+  <ul>
+    <li><b>Can they live together?</b> Risks between freshwater species, with their source.</li>
+    <li><b>Getting started guide.</b> Seven steps, from an empty aquarium to the first fish.</li>
+    <li><b>Fuller species profiles.</b> Whether it lives in groups, who it is aggressive to and what it eats.</li>
+  </ul>
+  <p class="more"><a href="https://github.com/AlbertoKnow/Nemetonia-web/releases">See all versions</a></p>
+  </div>
+</section>
+
 <div class="install-band">
 <section class="section install" id="install" aria-labelledby="h-install">
   <div>
     <h2 id="h-install">Install it on Android</h2>
     <p class="section-intro">For now Nemetonia is downloaded from here, not from Google Play.</p>
-    <div class="cta"><a class="btn" href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a></div>
+    <div class="cta"><a class="btn" data-apk href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Download for Android</a></div>
   </div>
   <ol class="steps">
-    <li><div><h3>Download the file</h3><p>On the latest version’s page, tap the file ending in <code>.apk</code>.</p></div></li>
+    <li><div><h3>Download the file</h3><p>Tap the button and wait for it to finish. It’s about 75 MB.</p></div></li>
     <li><div><h3>Allow the install</h3><p>The first time, Android asks you to let your browser install apps. You can turn that off again afterwards.</p></div></li>
     <li><div><h3>Open Nemetonia</h3><p>Create your first sanctuary. When a new version is out, the app tells you on the Today screen.</p></div></li>
   </ol>
 </section>
 </div>
+
+<section class="section faq" id="faq" aria-labelledby="h-faq">
+  <div>
+    <h2 id="h-faq">Frequently asked questions</h2>
+    <p class="section-intro">Found a bug or have an idea? <a href="mailto:luis.huamani.dev@gmail.com?subject=Nemetonia">Write to me</a>.</p>
+  </div>
+  <div class="qa">
+    <details><summary>Is it safe to install an APK from outside Google Play?</summary><p>Android shows a warning for any app that doesn’t come from Google Play. Download Nemetonia only from this page. The file is on <a href="https://github.com/AlbertoKnow/Nemetonia-web/releases">our GitHub</a>, and every version lists its SHA-256 code so you can check it’s the original.</p></details>
+    <details><summary>Is there an iPhone version?</summary><p>Not yet. For now it runs on Android 7 or later.</p></details>
+    <details><summary>Will I lose my data when I update?</summary><p>No. Install the new version over the old one and your data stays. Don’t uninstall the app first, because that does delete it.</p></details>
+    <details><summary>Where is my data kept?</summary><p>On your phone. Your sanctuaries, photos and readings only leave it if you turn on backup to your Google Drive or share them yourself. Read the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>How much does it cost?</summary><p>Nothing. The app is free and has no ads.</p></details>
+    <details><summary>Does it replace a vet?</summary><p>No. Ranges and warnings are guidance. If an animal is ill, ask a vet.</p></details>
+  </div>
+</section>
 
 <!-- Support: set the donation page URL in href, then remove "hidden". -->
 <section class="section support" id="support" aria-labelledby="h-support" hidden>
@@ -184,9 +219,9 @@
 <footer><div class="wrap">
   <p class="origin">Nemeton was the sacred grove of the Celts. Nemetonia is the land of sanctuaries: the ones you keep at home.</p>
   <p>Free, ad-free and account-free. Made by Alberto Know, an independent developer.</p>
-  <p><a href="privacy.html">Privacy policy</a></p>
+  <p><a href="privacy.html">Privacy policy</a> · <a href="mailto:luis.huamani.dev@gmail.com?subject=Nemetonia">Write to me</a></p>
 </div></footer>
 
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 </body>
 </html>

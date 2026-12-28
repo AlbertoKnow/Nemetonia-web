@@ -63,7 +63,8 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 .home h1,.home h2,.home h3{font-family:var(--jost);font-weight:300;margin:0}
 .home h2{font-size:clamp(30px,4.4vw,44px);line-height:1.1;max-width:18ch}
 .home h3{font-weight:400;font-size:21px;line-height:1.3}
-.home p{margin:0}
+/* No specificity, so that .section-intro and the like keep their margins. */
+:where(.home) p{margin:0}
 .section{max-width:1120px;margin:0 auto;padding:96px max(5vw,20px)}
 .section-intro{color:var(--sub);font-size:19px;max-width:56ch;margin-top:20px}
 
@@ -110,10 +111,6 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 .habitats li.land{border-top-color:var(--sand)}
 .habitats li.mixed{border-image:linear-gradient(90deg,var(--moss) 50%,var(--sand) 50%) 1}
 .habitats p{color:var(--sub);font-size:16px;margin-top:8px}
-.habitats .measures{color:var(--fg);font-size:14px;margin-top:14px}
-.legend{display:flex;gap:24px;color:var(--sub);font-size:14px;margin-top:28px}
-.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:8px;vertical-align:middle;background:var(--moss)}
-.legend span.land::before{background:var(--sand)}
 
 /* Sources: the signature section */
 .sources-band{background:var(--deep);color:var(--white)}
@@ -143,8 +140,26 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 .facts b{display:block;font-family:var(--jost);font-weight:300;font-size:40px;line-height:1.1;color:var(--white)}
 
 /* Features */
-.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:56px}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px;margin-top:56px}
 .features p{color:var(--sub);font-size:16px;margin-top:8px}
+
+.also-title{margin-top:64px !important}
+.also{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.also li{border-top:1px solid var(--line);padding:12px 0;font-size:16px}
+.also b{font-weight:500;margin-right:8px}
+.also span{color:var(--sub)}
+
+/* News and questions */
+.news,.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{color:var(--sub);border-top:1px solid var(--line);padding:18px 0}
+.news li b{color:var(--fg);font-weight:500}
+.news .more{margin-top:14px}
+.qa details{border-top:1px solid var(--line)}
+.qa details:last-child{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;padding:16px 0;font-weight:500}
+.qa summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qa details p{color:var(--sub);padding:0 0 20px;max-width:60ch}
 
 /* Install */
 .install-band{background:var(--surface)}
@@ -212,15 +227,23 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:8px;padding-top:24px}
   .hero-copy{padding-bottom:40px}
-  .sources,.install,.video,.support{grid-template-columns:1fr;gap:40px}
+  .sources,.install,.video,.support,.news,.faq{grid-template-columns:1fr;gap:40px}
   .habitats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
   .section{padding:72px max(5vw,20px)}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .habitats,.features{grid-template-columns:1fr;gap:32px}
-  .screen{height:500px}
+  .features,.also{grid-template-columns:1fr}
+  .features{gap:32px;margin-top:40px}
+  .habitats{grid-template-columns:1fr;gap:20px;margin-top:40px}
+  .habitats li{padding-top:12px}
+  .habitats p{margin-top:2px}
+  .also-title{margin-top:44px !important}
+  .shots{margin-top:36px}
+  /* The real screenshots come right below: no need for the drawing too. */
+  .phone-stage{display:none}
+  .section{padding:52px max(5vw,20px)}
+  .install,.news,.faq,.sources{gap:28px !important}
   .brand span{letter-spacing:.2em}
 }
 @media (prefers-reduced-motion:no-preference){
