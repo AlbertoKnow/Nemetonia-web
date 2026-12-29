@@ -1,9 +1,9 @@
 // The page: sign-in, list, card editor, review and publication.
-import { ANIMAL_TRAITS, DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, MULTI_TRAITS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=b56cdd00fc02';
-import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=b56cdd00fc02';
-import { GitHub } from './lib/github.js?v=b56cdd00fc02';
-import * as store from './lib/store.js?v=b56cdd00fc02';
-import { field, value } from './lib/labels.js?v=b56cdd00fc02';
+import { ANIMAL_TRAITS, DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, MULTI_TRAITS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=62abc7b25f1d';
+import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=62abc7b25f1d';
+import { GitHub } from './lib/github.js?v=62abc7b25f1d';
+import * as store from './lib/store.js?v=62abc7b25f1d';
+import { field, value } from './lib/labels.js?v=62abc7b25f1d';
 
 const REPO = 'AlbertoKnow/Nemetonia';
 const BRANCH = 'panel/publish';

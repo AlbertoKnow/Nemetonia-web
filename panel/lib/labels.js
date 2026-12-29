@@ -10,12 +10,13 @@ export const FIELD = {
   name: 'Nombre', website: 'Página web', lines: 'Líneas', kind: 'Qué es', equipment_kind: 'Tipo', supply_category: 'Tipo', unit: 'Unidad',
   published: 'Visible en la app', photos: 'Fotos', habitats: 'Hábitat', water_types: 'Tipo de agua', taxon_group: 'Grupo',
   model: 'Modelo', line: 'Línea', aliases: 'También se busca como, separado por coma', discontinued: 'Descontinuado', package_sizes: 'Tamaños del envase, separados por espacio', warnings: 'Advertencias',
-  growth_form: 'Forma de crecimiento', placement: 'Ubicación', light: 'Luz', co2: 'CO₂', growth_rate: 'Crecimiento', lifespan_years: 'Vida (años)',
+  growth_form: 'Forma de crecimiento', placement: 'Ubicación', light: 'Luz', co2: 'CO₂', growth_rate: 'Crecimiento', rooting: 'Raíz', lifespan_years: 'Vida (años)',
   social: 'Cómo se mantiene', group_min: 'Grupo mínimo', aggression: 'Agresividad hacia', eats: 'Come', nips_fins: 'Muerde aletas', long_fins: 'Aletas largas', invertebrate_type: 'Tipo de invertebrado',
   doses: 'Dosis', purpose: 'Para qué', amount: 'Cantidad', per_volume_l: 'Por cada (L)', interval_days: 'Repetir cada (días)', treatment_days: 'Duración (días)',
   title: 'Título', author: 'Autor', url: 'Enlace', license: 'Licencia', type: 'Tipo', sources: 'Fuentes', source: 'Fuente', specs: 'Datos', facts: 'Datos', ranges: 'Rangos', traits: 'Rasgos',
 };
 export const VALUE = {
+  root_feeder: 'Se alimenta por la raíz', rhizome_exposed: 'Rizoma sin enterrar',
   fish: 'Pez', invertebrate: 'Invertebrado', amphibian: 'Anfibio', reptile: 'Reptil', aquatic_plant: 'Planta acuática', terrestrial_plant: 'Planta terrestre', moss: 'Musgo',
   filter_canister: 'Filtro externo', filter_hang_on: 'Filtro de mochila', filter_internal: 'Filtro interno', filter_sponge: 'Filtro de esponja', heater: 'Calentador', heater_inline: 'Calentador en línea', uv_sterilizer: 'Esterilizador UV', co2: 'CO₂',
   chiller: 'Enfriador', air_pump: 'Aireador', circulation_pump: 'Bomba de circulación', uvb_lamp: 'Lámpara UVB', heat_lamp: 'Foco de calor', heat_mat: 'Manta térmica', mister: 'Nebulizador', fogger: 'Humidificador', fan: 'Ventilador', light: 'Iluminación', thermostat: 'Termostato', timer: 'Temporizador',

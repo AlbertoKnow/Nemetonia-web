@@ -1,6 +1,6 @@
 // The catalog as cards: reads the YAML files, checks edits with the same
 // rules as catalog/tool, and turns drafts into file contents to commit.
-import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=b56cdd00fc02';
+import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=62abc7b25f1d';
 
 export const REVIEWER = 'Alberto Know';
 export const FACTS = ['adult_size_cm', 'min_volume_l', 'care_level', 'temperament'];
@@ -13,6 +13,7 @@ export const PLANT_TRAITS = {
   light: ['low', 'medium', 'high'],
   co2: ['not_needed', 'recommended', 'required'],
   growth_rate: ['slow', 'medium', 'fast'],
+  rooting: ['root_feeder', 'rhizome_exposed'],
 };
 // How an animal lives with others (1.6), same lists as catalog/tool.
 export const ANIMAL_TRAITS = {
