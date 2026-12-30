@@ -77,7 +77,6 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 .hero .lead{color:var(--sub);font-size:20px;line-height:1.55;max-width:34ch;margin:24px 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cta-note{color:var(--sub);font-size:15px;margin-top:14px}
-.habitat-words{font-family:var(--jost);font-size:16px;color:var(--accent);margin-top:40px;display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0}
 
 /* Phone (a drawing of the Today screen, built in HTML) */
 .phone-stage{align-self:end;display:flex;justify-content:center}
@@ -105,12 +104,6 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
 .tabbar i{display:block;width:18px;height:2px;margin:0 auto 6px;background:transparent}
 .tabbar .on i{background:var(--moss)}
 
-/* Habitats */
-.habitats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:56px;list-style:none;padding:0}
-.habitats li{border-top:3px solid var(--moss);padding-top:18px}
-.habitats li.land{border-top-color:var(--sand)}
-.habitats li.mixed{border-image:linear-gradient(90deg,var(--moss) 50%,var(--sand) 50%) 1}
-.habitats p{color:var(--sub);font-size:16px;margin-top:8px}
 
 /* Sources: the signature section */
 .sources-band{background:var(--deep);color:var(--white)}
@@ -228,16 +221,12 @@ footer .wrap{max-width:1120px;padding:32px max(5vw,20px) 40px}
   .hero{grid-template-columns:1fr;gap:8px;padding-top:24px}
   .hero-copy{padding-bottom:40px}
   .sources,.install,.video,.support,.news,.faq{grid-template-columns:1fr;gap:40px}
-  .habitats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .section{padding:72px max(5vw,20px)}
 }
 @media (max-width:560px){
   body{font-size:16px}
   .features,.also{grid-template-columns:1fr}
   .features{gap:32px;margin-top:40px}
-  .habitats{grid-template-columns:1fr;gap:20px;margin-top:40px}
-  .habitats li{padding-top:12px}
-  .habitats p{margin-top:2px}
   .also-title{margin-top:44px !important}
   .shots{margin-top:36px}
   /* The real screenshots come right below: no need for the drawing too. */
