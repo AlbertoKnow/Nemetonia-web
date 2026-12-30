@@ -1,4 +1,4 @@
-// Fills the version and species count from the files the app itself reads.
+// Fills the version and product count from the files the app itself reads.
 // Those values start hidden (.live); they show once filled, or with the
 // fallback in the HTML if the file can't be read within 3 seconds.
 (function () {
@@ -29,7 +29,6 @@
     return j.version;
   });
   fill('products/products.json', 'data-product-count', function (j) { return j.product_count; });
-  fill('catalog/catalog.json', 'data-species-count', function (j) { return j.species_count; });
 })();
 
 // Light/dark theme. Follows the system until the visitor picks one with the

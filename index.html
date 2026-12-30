@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nemetonia · Cuida tus acuarios, terrarios, vivarios y paludarios</title>
-<meta name="description" content="App gratuita para Android: anota tus mediciones, recibe alertas según las especies que tienes y no olvides el mantenimiento de acuarios, terrarios, vivarios y paludarios.">
+<title>Nemetonia · Cuida tu acuario</title>
+<meta name="description" content="App gratuita para Android: anota tus mediciones, recibe alertas según las especies que tienes y no olvides el mantenimiento de tu acuario.">
 <meta name="theme-color" content="#F3F4F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#232723" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -12,16 +12,16 @@
 <link rel="alternate" hreflang="en" href="https://nemetonia.albertoknow.com/en.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nemetonia · Tu santuario, en orden">
-<meta property="og:description" content="App gratuita para acuarios, terrarios, vivarios y paludarios. Mediciones, alertas por especie y recordatorios de mantenimiento.">
+<meta property="og:description" content="App gratuita para acuarios. Mediciones, alertas por especie y recordatorios de mantenimiento.">
 <meta property="og:url" content="https://nemetonia.albertoknow.com/">
-<meta property="og:image" content="https://nemetonia.albertoknow.com/img/share-es.jpg">
+<meta property="og:image" content="https://nemetonia.albertoknow.com/img/share-es.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La pantalla Hoy de Nemetonia junto a su nombre y su lema">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Inter:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body class="home">
@@ -37,15 +37,12 @@
 <header class="hero">
   <div class="hero-copy">
     <h1>Tu santuario, en orden</h1>
-    <p class="lead">Anota tus mediciones, recibe una alerta cuando el agua o el clima no le va bien a tus especies, y no vuelvas a olvidar un cambio de agua.</p>
+    <p class="lead">Anota tus mediciones, recibe una alerta cuando el agua no le va bien a tus especies, y no vuelvas a olvidar un cambio de agua.</p>
     <div class="cta">
       <a class="btn" data-apk href="https://github.com/AlbertoKnow/Nemetonia-web/releases/latest">Descargar para Android</a>
       <a class="btn alt" href="#instalar">Cómo instalarla</a>
     </div>
-    <p class="cta-note">Gratis y sin anuncios. Android 7 o posterior, unos 75 MB. <span class="live">Versión <span data-app-version>1.7.0</span>.</span></p>
-    <ul class="habitat-words" aria-label="Para">
-      <li>Acuarios</li><li>Terrarios</li><li>Vivarios</li><li>Paludarios</li>
-    </ul>
+    <p class="cta-note">Gratis y sin anuncios. Android 7 o posterior, unos 75 MB. <span class="live">Versión <span data-app-version>1.8.0</span>.</span></p>
   </div>
   <div class="phone-stage">
     <div class="phone" role="img" aria-label="Pantalla Hoy de la app: una alerta de GH alto para el camarón cherry y las tareas de mantenimiento del día.">
@@ -57,9 +54,9 @@
           <div class="alert-card"><b>GH 19 está fuera del rango de: Camarón cherry</b><span>Acuario de la sala</span></div>
           <div class="s-label">Para hoy</div>
           <div class="task"><div><div class="task-name">Cambio de agua</div><div class="task-where">Acuario de la sala</div></div><div class="task-due">vence hoy</div></div>
-          <div class="task"><div><div class="task-name">Nebulización</div><div class="task-where">Vivario de ranas</div></div><div class="task-due late">atrasada 1 día</div></div>
+          <div class="task"><div><div class="task-name">Medir el agua</div><div class="task-where">Acuario del estudio</div></div><div class="task-due late">atrasada 1 día</div></div>
           <div class="s-label">Próximos 7 días</div>
-          <div class="task"><div><div class="task-name">Fertilización</div><div class="task-where">Paludario</div></div><div class="task-due">vence mañana</div></div>
+          <div class="task"><div><div class="task-name">Fertilización</div><div class="task-where">Acuario del estudio</div></div><div class="task-due">vence mañana</div></div>
         </div>
         <div class="tabbar"><span class="on"><i></i>Hoy</span><span><i></i>Santuarios</span><span><i></i>Inventario</span><span><i></i>Especies</span><span><i></i>Productos</span></div>
       </div>
@@ -72,13 +69,15 @@
 <section class="section" id="capturas" aria-labelledby="h-shots">
   <h2 id="h-shots">Así se ve</h2>
   <ul class="shots" tabindex="0" aria-label="Capturas de pantalla, desliza para ver más">
-    <li><figure><img src="img/screens/es/01-today.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Pantalla Hoy: alertas de parámetros y tareas de mantenimiento pendientes."><figcaption><b>Hoy</b><span>Alertas y tareas del día en una sola pantalla.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/01-today.webp?v=3" width="1080" height="2400" loading="lazy" decoding="async" alt="Pantalla Hoy: alertas de parámetros y tareas de mantenimiento pendientes."><figcaption><b>Hoy</b><span>Alertas y tareas del día en una sola pantalla.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/10-alert.webp?v=3" width="1080" height="2400" loading="lazy" decoding="async" alt="Alerta de amoníaco con los pasos para corregirlo, sus fuentes y botones para registrar un cambio de agua o recordar medir mañana."><figcaption><b>Qué hacer</b><span>Las alertas de amoníaco, nitrito y otras traen pasos con sus fuentes.</span></figcaption></figure></li>
     <li><figure><img src="img/screens/es/07-compat.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="¿Pueden vivir juntas? con escalares y neones: no recomendado, con sus fuentes."><figcaption><b>¿Pueden vivir juntas?</b><span>Los riesgos entre especies, con su fuente.</span></figcaption></figure></li>
     <li><figure><img src="img/screens/es/09-guide.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Guía de siete pasos para empezar un acuario, con los primeros hechos."><figcaption><b>Guía para empezar</b><span>Siete pasos hasta los primeros peces.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/05-species.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Ficha de una especie con sus rangos y las fuentes citadas."><figcaption><b>Fichas de especies</b><span>Rangos con la fuente de cada valor.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/02-sanctuary.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Detalle de un santuario con su alerta y las últimas mediciones de cada parámetro."><figcaption><b>Tu santuario</b><span>Su alerta y la última lectura de cada parámetro.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/03-measurement.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Formulario para anotar una medición, con el rango que necesitan tus animales bajo cada campo."><figcaption><b>Anotar una medición</b><span>Cada campo te muestra el rango de tus animales.</span></figcaption></figure></li>
-    <li><figure><img src="img/screens/es/04-history.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Gráfico del historial de un parámetro."><figcaption><b>Historial</b><span>Cómo cambia el agua o el clima con el tiempo.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/05-species.webp?v=3" width="1080" height="2400" loading="lazy" decoding="async" alt="Ficha de una especie con sus rangos y las fuentes citadas."><figcaption><b>Fichas de especies</b><span>Rangos con la fuente de cada valor.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/11-create.webp?v=3" width="1080" height="2400" loading="lazy" decoding="async" alt="Formulario corto para crear un acuario: nombre, medidas y si es nuevo o ya funciona."><figcaption><b>Un acuario nuevo</b><span>Nombre, medidas y listo.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/02-sanctuary.webp?v=3" width="1080" height="2400" loading="lazy" decoding="async" alt="Ficha de un santuario en la pestaña Estado, con su alerta y las últimas mediciones."><figcaption><b>Tu santuario</b><span>Su alerta y la última lectura de cada parámetro.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/03-measurement.webp?v=3" width="1080" height="2400" loading="lazy" decoding="async" alt="Formulario para anotar una medición, con el rango que necesitan tus animales bajo cada campo."><figcaption><b>Anotar una medición</b><span>Cada campo te muestra el rango de tus animales.</span></figcaption></figure></li>
+    <li><figure><img src="img/screens/es/04-history.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Gráfico del historial de un parámetro."><figcaption><b>Historial</b><span>Cómo cambia el agua con el tiempo.</span></figcaption></figure></li>
     <li><figure><img src="img/screens/es/08-products.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Pestaña Productos con el catálogo de marcas y sus filtros."><figcaption><b>Productos</b><span>Busca por marca o por tipo.</span></figcaption></figure></li>
     <li><figure><img src="img/screens/es/06-supplies.webp?v=2" width="1080" height="2400" loading="lazy" decoding="async" alt="Inventario de insumos con aviso de stock bajo."><figcaption><b>Insumos</b><span>Aviso cuando algo se está acabando.</span></figcaption></figure></li>
   </ul>
@@ -87,7 +86,7 @@
 <section class="section" aria-labelledby="h-features">
   <h2 id="h-features">Lo que hace por ti</h2>
   <div class="features">
-    <div><h3>Alertas por especie</h3><p>Cuando anotas una medición, la app la compara con los rangos de cada habitante y te dice a quién afecta.</p></div>
+    <div><h3>Alertas por especie</h3><p>Cuando anotas una medición, la app la compara con los rangos de cada habitante y te dice a quién afecta. Con amoníaco, nitrito, nitrato, temperatura y pH también te dice qué hacer, con sus fuentes.</p></div>
     <div><h3>¿Pueden vivir juntas?</h3><p>Elige especies de acuario de agua dulce y mira qué riesgos describen las fuentes. Avisa, pero la decisión es tuya.</p></div>
     <div><h3>Guía para tu primer acuario</h3><p>Siete pasos para un acuario de agua dulce, desde elegir el lugar hasta los primeros peces.</p></div>
     <div><h3>Catálogo de productos</h3><p><span data-product-count>709</span> productos de marcas conocidas. Elige el tuyo y se llenan sus datos, con la dosis de la etiqueta cuando la tenemos.</p></div>
@@ -96,7 +95,7 @@
   <ul class="also">
     <li><b>Sustrato y plantas</b><span>avisos de altura, raíces y algas</span></li>
     <li><b>Calculadoras</b><span>dosis y cambios con el agua real</span></li>
-    <li><b>Recordatorios</b><span>cambios de agua, filtro, poda o alimentación</span></li>
+    <li><b>Recordatorios</b><span>medir, cambiar el agua, filtro o poda</span></li>
     <li><b>Historial y tendencias</b><span>gráficos y aviso antes de salir del rango</span></li>
     <li><b>Inventario</b><span>insumos, equipos y lista de compras</span></li>
     <li><b>Salud</b><span>enfermedades, tratamientos y bajas</span></li>
@@ -113,9 +112,9 @@
     <h2 id="h-sources">Cada número tiene su fuente</h2>
     <p class="section-intro">Los rangos de cada especie salen de fichas de cuidado y guías publicadas, y la app te muestra de dónde viene cada valor. Cuando las fuentes no coinciden, lo ves.</p>
     <div class="facts">
-      <div><b class="live" data-species-count>166</b>especies</div>
-      <div><b>287</b>fuentes citadas</div>
-      <div><b>13</b>parámetros</div>
+      <div><b>130</b>especies</div>
+      <div><b>223</b>fuentes citadas</div>
+      <div><b>9</b>parámetros</div>
     </div>
   </div>
   <figure class="range-figure">
@@ -135,17 +134,6 @@
 </section>
 </div>
 
-<section class="section" aria-labelledby="h-habitats">
-  <h2 id="h-habitats">Agua, tierra o las dos</h2>
-  <p class="section-intro">Cada santuario mide lo que su hábitat necesita.</p>
-  <ul class="habitats">
-    <li><h3>Acuario</h3><p>Química y temperatura del agua.</p></li>
-    <li class="land"><h3>Terrario</h3><p>Temperatura del aire y humedad, en ambiente seco.</p></li>
-    <li class="land"><h3>Vivario</h3><p>Temperatura del aire y humedad alta.</p></li>
-    <li class="mixed"><h3>Paludario</h3><p>Agua y tierra: mide las dos.</p></li>
-  </ul>
-</section>
-
 <!-- Video: put the YouTube video id in data-yt and in the link, then remove "hidden". -->
 <div class="video-band" hidden>
 <section class="section video" aria-labelledby="h-video">
@@ -163,14 +151,14 @@
 <!-- News: update with every release. -->
 <section class="section news" id="novedades" aria-labelledby="h-news">
   <div>
-    <h2 id="h-news">Novedades de la 1.7</h2>
-    <p class="section-intro">29 de diciembre de 2026</p>
+    <h2 id="h-news">Novedades de la 1.8</h2>
+    <p class="section-intro">30 de diciembre de 2026</p>
   </div>
   <div>
   <ul>
-    <li><b>Sustrato y plantas.</b> Anota el tipo de sustrato y su altura, y mira si va con tus plantas de agua dulce.</li>
-    <li><b>Riesgo de algas.</b> Por qué puede aparecer y qué puede ayudar, con sus fuentes.</li>
-    <li><b>Agua real.</b> El volumen se calcula con las medidas, y las dosis descuentan el sustrato.</li>
+    <li><b>Alertas que dicen qué hacer.</b> Pasos cortos con sus fuentes, para amoníaco, nitrito, nitrato, temperatura y pH.</li>
+    <li><b>Pensada para acuarios.</b> Crear uno pide solo lo necesario, y su ficha se reparte en cuatro pestañas.</li>
+    <li><b>Medir el agua.</b> Una tarea te lo recuerda y se completa sola cuando guardas la medición.</li>
   </ul>
   <p class="more"><a href="https://github.com/AlbertoKnow/Nemetonia-web/releases">Ver todas las versiones</a></p>
   </div>
@@ -197,6 +185,7 @@
     <p class="section-intro">¿Encontraste un error o tienes una idea? <a href="https://github.com/AlbertoKnow/Nemetonia-web/issues/new">Cuéntamelo en GitHub</a>.</p>
   </div>
   <div class="qa">
+    <details><summary>¿Sirve para terrarios, vivarios o paludarios?</summary><p>Por ahora, no. Esta versión se centra en acuarios, y los otros hábitats volverán más adelante. Si ya tenías uno en la app, sigue ahí y puedes usarlo como siempre.</p></details>
     <details><summary>¿Es seguro instalar un APK fuera de Google Play?</summary><p>Android muestra un aviso con cualquier app que no viene de Google Play. Descarga Nemetonia solo desde esta página. El archivo está en <a href="https://github.com/AlbertoKnow/Nemetonia-web/releases">nuestro GitHub</a>, y cada versión publica su código SHA-256 para que compruebes que es el original.</p></details>
     <details><summary>¿Hay versión para iPhone?</summary><p>Todavía no. Por ahora funciona en Android 7 o posterior.</p></details>
     <details><summary>¿Pierdo mis datos al actualizar?</summary><p>No. Instala la versión nueva encima de la anterior y tus datos siguen ahí. No desinstales la app antes, porque eso sí los borra.</p></details>
@@ -224,6 +213,6 @@
   <p><a href="privacidad.html">Política de privacidad</a> · <a href="https://github.com/AlbertoKnow/Nemetonia-web/issues/new">Contacto</a></p>
 </div></footer>
 
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=7" defer></script>
 </body>
 </html>
