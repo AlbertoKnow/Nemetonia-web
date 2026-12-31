@@ -1,6 +1,6 @@
 // The catalog as cards: reads the YAML files, checks edits with the same
 // rules as catalog/tool, and turns drafts into file contents to commit.
-import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=62abc7b25f1d';
+import { applyOps, applyToJs, clone, diff, getAt, prune, read, same, write } from './yaml-edit.js?v=7b4819d298b3';
 
 export const REVIEWER = 'Alberto Know';
 export const FACTS = ['adult_size_cm', 'min_volume_l', 'care_level', 'temperament'];
@@ -164,6 +164,8 @@ export function check(card, work, ctx) {
       if (!has(w[f])) continue;
       if (NUMERIC.has(f)) number([f], w[f]);
       cites([f], w.facts?.[f]?.sources);
+      const said = w.facts?.[f]?.sources ?? [];
+      if (!NUMERIC.has(f) && said.length && !said.some((s) => s.value === w[f])) bad([f], 'Ninguna de sus fuentes dice este valor. Corrige el dato o agrega una fuente que lo diga.');
     }
     for (const [code, r] of Object.entries(w.ranges ?? {})) {
       const path = ['ranges', code];

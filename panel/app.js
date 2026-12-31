@@ -1,9 +1,9 @@
 // The page: sign-in, list, card editor, review and publication.
-import { ANIMAL_TRAITS, DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, MULTI_TRAITS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=62abc7b25f1d';
-import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=62abc7b25f1d';
-import { GitHub } from './lib/github.js?v=62abc7b25f1d';
-import * as store from './lib/store.js?v=62abc7b25f1d';
-import { field, value } from './lib/labels.js?v=62abc7b25f1d';
+import { ANIMAL_TRAITS, DIMS, DOSE_PURPOSES, FACTS, FREE_LICENCES, KINDS, MULTI_TRAITS, NUMERIC, PLANT_TRAITS, REVIEWER, SPECS, TAXA, UNITS, brandFile, brandKey, buildCommit, check, cited, draftOps, isCatalogFile, loadCards, mediaDir, rebase, searchKey, similar, slug, sourceKey, sourcesFile, speciesFile, tidy } from './lib/catalog.js?v=7b4819d298b3';
+import { clone, getAt, prune, same } from './lib/yaml-edit.js?v=7b4819d298b3';
+import { GitHub } from './lib/github.js?v=7b4819d298b3';
+import * as store from './lib/store.js?v=7b4819d298b3';
+import { field, value } from './lib/labels.js?v=7b4819d298b3';
 
 const REPO = 'AlbertoKnow/Nemetonia';
 const BRANCH = 'panel/publish';
@@ -296,15 +296,16 @@ const says = (s, fields) => {
   if (fields.length === 1) return `Dice: ${value(s.value)}`;
   return `Dice: ${parts.map((f) => `${field(f).toLowerCase()} ${s[f]}`).join(', ')}`;
 };
-/// Sources at [path]; [fields] is what each one states.
-function sources(path, fields, kind = 'num') {
+/// Sources at [path]; [fields] is what each one states, out of [options]
+/// when the value comes from a closed list.
+function sources(path, fields, kind = 'num', options) {
   const list = getAt(workOf(cur), path) ?? [];
   return list.map((s, i) => {
     const at = [...path, i];
     const src = ctx.source(sourceKey(cur, s.source));
     const key = JSON.stringify([cur.key, ...at]);
     return `<details class="src" data-row="${esc(key)}"${openRows.has(key) ? ' open' : ''}><summary>${esc(src?.title ?? s.source)}<br><span data-says="${P(at)}" data-fields="${esc(fields.join())}">${esc(says(s, fields))}${s.note ? ` · ${esc(s.note)}` : ''}</span></summary>
-      <div class="stack"><div class="${fields.length > 1 ? 'two' : ''}">${fields.map((f) => input([...at, f], { kind, label: fields.length > 1 ? field(f) : 'Qué dice' })).join('')}</div>${input([...at, 'note'], { label: 'Nota: dónde o cómo lo dice' })}
+      <div class="stack"><div class="${fields.length > 1 ? 'two' : ''}">${fields.map((f) => input([...at, f], { kind, options, label: fields.length > 1 ? field(f) : 'Qué dice' })).join('')}</div>${input([...at, 'note'], { label: 'Nota: dónde o cómo lo dice' })}
       <div class="links">${/^https?:\/\//.test(src?.url ?? '') ? `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">Abrir la fuente</a>` : ''}<button class="link" data-go="${esc(sourceKey(cur, s.source))}">Ver ficha de la fuente</button><button class="link" data-cut="${P(path)}" data-i="${i}">Quitar de este dato</button></div></div></details>`;
   }).join('') + `<div><button class="link" data-cite="${P(path)}">Agregar fuente</button></div>`;
 }
@@ -325,8 +326,8 @@ function speciesHtml(w) {
   const lists = { care_level: ['easy', 'moderate', 'advanced'], temperament: ['peaceful', 'semi_aggressive', 'aggressive'] };
   return `<section><h3>Nombres y descripción</h3>${input(['scientific_name'])}${warnAt(['scientific_name'])}<div class="two gap">${['es', 'en'].map((l) => `<div class="stack"><h4>${field(l)}</h4>${input(['names', l, 'common'])}${warnAt(['names', l, 'common'])}${input(['names', l, 'other'], { kind: 'csv' })}${input(['names', l, 'description'], { long: true, hint: 'Aún no tiene descripción' })}</div>`).join('')}</div></section>
   <section><h3>Clasificación</h3><div class="stack">${input(['taxon_group'], { options: TAXA[w.kind] ?? TAXA.animal })}${warnAt(['taxon_group'])}${checks(['habitats'], ['aquatic', 'terrestrial'])}${warnAt(['habitats'])}${checks(['water_types'], ['freshwater', 'brackish', 'saltwater'])}</div></section>
-  <section><h3>Datos y sus fuentes</h3>${facts.map((f) => `<div class="val">${input([f], NUMERIC.has(f) ? { kind: 'num' } : { options: lists[f] })}${warnAt([f])}${sources(['facts', f, 'sources'], ['value'], 'text')}</div>`).join('')}
-  ${Object.entries(plant ? PLANT_TRAITS : ANIMAL_TRAITS).filter(([t]) => t !== 'invertebrate_type' || w.taxon_group === 'invertebrate').map(([t, options]) => `<div class="val">${MULTI_TRAITS.has(t) ? checks(['traits', t, 'value'], options, true) : input(['traits', t, 'value'], { label: field(t), options })}${warnAt(['traits', t])}${sources(['traits', t, 'sources'], ['value'], 'text')}</div>`).join('')}</section>
+  <section><h3>Datos y sus fuentes</h3>${facts.map((f) => `<div class="val">${input([f], NUMERIC.has(f) ? { kind: 'num' } : { options: lists[f] })}${warnAt([f])}${sources(['facts', f, 'sources'], ['value'], 'text', lists[f])}</div>`).join('')}
+  ${Object.entries(plant ? PLANT_TRAITS : ANIMAL_TRAITS).filter(([t]) => t !== 'invertebrate_type' || w.taxon_group === 'invertebrate').map(([t, options]) => `<div class="val">${MULTI_TRAITS.has(t) ? checks(['traits', t, 'value'], options, true) : input(['traits', t, 'value'], { label: field(t), options })}${warnAt(['traits', t])}${sources(['traits', t, 'sources'], ['value'], 'text', MULTI_TRAITS.has(t) ? undefined : options)}</div>`).join('')}</section>
   <section><h3>Rangos y sus fuentes</h3>${Object.keys(w.ranges ?? {}).map((k) => `<div class="val"><header><h4>${field(k)}</h4><button class="link" data-drop="${P(['ranges', k])}">Quitar rango</button></header><div class="four">${['min', 'max', 'ideal_min', 'ideal_max'].map((x) => input(['ranges', k, x], { kind: 'num' })).join('')}</div>${input(['ranges', k, 'rationale'], { label: 'Cómo se eligió (se lee en la app)' })}${warnAt(['ranges', k])}${sources(['ranges', k, 'sources'], ['min', 'max'])}</div>`).join('')}
   ${free.length ? `<label>Agregar un rango<select id="add-range"><option value="">Elige cuál</option>${free.map((p) => `<option value="${p.code}">${field(p.code)}</option>`).join('')}</select></label>` : ''}</section>`;
 }
